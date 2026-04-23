@@ -4,19 +4,48 @@ import {
   Activity,
   Award,
   CheckCircle2,
-  Clock,
-  Heart,
   MapPin,
   Phone,
   Shield,
   Stethoscope,
   Users,
-  ChevronRight,
   Building,
   Mail,
+  Zap,
+  Star,
+  TrendingUp,
+  HeartPulse,
+  BadgeCheck,
+  Handshake,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BeamsBackground } from "@/components/BeamsBackground";
+
+const PulseButton = ({
+  children,
+  onClick,
+  className = "",
+  pulseColor = "#436D82",
+}: {
+  children: React.ReactNode;
+  onClick: () => void;
+  className?: string;
+  pulseColor?: string;
+}) => (
+  <div className="relative inline-flex">
+    <span
+      className="absolute inset-0 rounded-full animate-ping opacity-25 pointer-events-none"
+      style={{ backgroundColor: pulseColor }}
+    />
+    <Button
+      size="lg"
+      className={className}
+      onClick={onClick}
+    >
+      {children}
+    </Button>
+  </div>
+);
 
 const WHATSAPP_LINK = "http://wa.me/5545999562756?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es.%20Voc%C3%AA%20pode%20me%20ajudar?%20";
 
@@ -80,14 +109,14 @@ const Hero = () => (
               A Opus SST é a sua parceira estratégica para garantir a segurança e a saúde ocupacional da sua empresa. Contamos com uma equipe especializada e serviços completos para que sua empresa esteja sempre em conformidade com a legislação trabalhista.
             </p>
             <div className="flex flex-wrap gap-4">
-              <Button
-                size="lg"
-                className="rounded-full bg-[#436D82] hover:bg-[#355a6d] text-white text-base h-14 px-8 shadow-lg shadow-[#436D82]/40"
+              <PulseButton
+                className="rounded-full bg-[#25D366] hover:bg-[#1db954] text-white text-base h-16 px-10 text-lg font-bold shadow-xl shadow-[#25D366]/40"
                 onClick={() => window.open(WHATSAPP_LINK, "_blank")}
+                pulseColor="#25D366"
               >
+                <FaWhatsapp className="mr-3 h-6 w-6" />
                 Fale com um de nossos especialistas
-                <ChevronRight className="ml-2 h-5 w-5" />
-              </Button>
+              </PulseButton>
             </div>
           </motion.div>
           <motion.div
@@ -164,13 +193,15 @@ const Services = () => (
                 </li>
               ))}
             </ul>
-            <Button
-              variant="outline"
-              className="w-full rounded-full h-12"
-              onClick={() => window.open(WHATSAPP_LINK, "_blank")}
-            >
-              Agendar Exame
-            </Button>
+            <div className="w-full flex justify-center">
+              <PulseButton
+                className="w-full rounded-full h-12 bg-primary hover:bg-primary/90 text-white"
+                onClick={() => window.open(WHATSAPP_LINK, "_blank")}
+              >
+                <FaWhatsapp className="mr-2 h-4 w-4" />
+                Agendar Exame
+              </PulseButton>
+            </div>
           </div>
         </motion.div>
 
@@ -211,13 +242,15 @@ const Services = () => (
                 </li>
               ))}
             </ul>
-            <Button
-              variant="outline"
-              className="w-full rounded-full h-12"
-              onClick={() => window.open(WHATSAPP_LINK, "_blank")}
-            >
-              Solicitar Proposta
-            </Button>
+            <div className="w-full flex justify-center">
+              <PulseButton
+                className="w-full rounded-full h-12 bg-primary hover:bg-primary/90 text-white"
+                onClick={() => window.open(WHATSAPP_LINK, "_blank")}
+              >
+                <FaWhatsapp className="mr-2 h-4 w-4" />
+                Solicitar Proposta
+              </PulseButton>
+            </div>
           </div>
         </motion.div>
       </div>
@@ -233,49 +266,149 @@ const Credenciamento = () => (
       <p className="text-lg md:text-xl opacity-90 mb-8 max-w-2xl mx-auto">
         Junte-se às empresas que já confiam na Opus SST para cuidar da saúde de seus colaboradores.
       </p>
-      <Button
-        size="lg"
-        variant="secondary"
-        className="rounded-full h-14 px-8 text-primary font-bold hover:bg-white hover:scale-105 transition-transform"
+      <PulseButton
+        className="rounded-full h-16 px-10 bg-white text-primary font-bold text-lg hover:bg-white/90"
         onClick={() => window.open(WHATSAPP_LINK, "_blank")}
+        pulseColor="#ffffff"
       >
+        <FaWhatsapp className="mr-3 h-5 w-5 text-[#25D366]" />
         Clique aqui e faça o credenciamento da sua empresa!
-      </Button>
+      </PulseButton>
     </div>
   </section>
 );
 
 const About = () => (
-  <section id="sobre" className="py-24 bg-muted/30">
-    <div className="container mx-auto px-4">
-      <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Por que escolher a Opus SST?</h2>
-          <div className="w-24 h-1 bg-primary mx-auto rounded-full" />
+  <section id="sobre" className="py-28 relative overflow-hidden bg-gradient-to-br from-[#0b1f2a] via-[#12303f] to-[#0b1f2a]">
+    {/* Subtle dot grid */}
+    <div
+      className="absolute inset-0 opacity-[0.04]"
+      style={{
+        backgroundImage: "radial-gradient(circle at 1.5px 1.5px, white 1.5px, transparent 0)",
+        backgroundSize: "36px 36px",
+      }}
+    />
+    {/* Glow blobs */}
+    <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#436D82]/20 rounded-full blur-3xl pointer-events-none" />
+    <div className="absolute bottom-0 right-1/4 w-80 h-80 bg-[#7ecbe0]/10 rounded-full blur-3xl pointer-events-none" />
+
+    <div className="container mx-auto px-4 relative z-10">
+      {/* Header */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6 }}
+        className="text-center mb-20"
+      >
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-white/80 text-sm font-medium mb-6">
+          <Star className="h-4 w-4 text-[#7ecbe0]" />
+          Por que somos diferentes
         </div>
-        
-        <div className="space-y-8 text-lg text-muted-foreground leading-relaxed">
-          <p className="bg-white p-8 rounded-3xl shadow-sm border">
-            Na Opus SST, garantimos <strong className="text-foreground">agilidade</strong>, <strong className="text-foreground">qualidade</strong> e <strong className="text-foreground">confiabilidade</strong> para a saúde ocupacional da sua empresa. Nosso time altamente qualificado assegura serviços completos, desde exames e laudos até treinamentos e programas de segurança.
-          </p>
-          <p className="bg-white p-8 rounded-3xl shadow-sm border">
-            Mais do que cumprir exigências legais, promovemos a <strong className="text-foreground">prevenção</strong> e o <strong className="text-foreground">bem-estar</strong> dos colaboradores, reduzindo riscos e aumentando a produtividade.
-          </p>
-          <p className="bg-white p-8 rounded-3xl shadow-sm border">
-            Valorizamos a <strong className="text-foreground">parceria</strong> com nossos clientes, oferecendo soluções personalizadas e atendimento diferenciado. Escolha a Opus SST e tenha tranquilidade na gestão da segurança do trabalho.
-          </p>
-        </div>
-        
-        <div className="mt-12 text-center">
-          <Button
-            size="lg"
-            className="rounded-full bg-primary hover:bg-primary/90 text-white h-14 px-10"
-            onClick={() => window.open(WHATSAPP_LINK, "_blank")}
+        <h2 className="text-4xl md:text-5xl font-bold text-white mb-5 leading-tight">
+          Por que escolher a{" "}
+          <span className="text-[#7ecbe0]">Opus SST?</span>
+        </h2>
+        <p className="text-white/60 text-lg max-w-2xl mx-auto leading-relaxed">
+          Muito mais do que conformidade legal — somos parceiros estratégicos para a saúde e segurança do seu negócio.
+        </p>
+      </motion.div>
+
+      {/* Value cards */}
+      <div className="grid md:grid-cols-3 gap-6 mb-20">
+        {[
+          {
+            icon: <Zap className="h-8 w-8" />,
+            color: "from-[#436D82] to-[#7ecbe0]",
+            glow: "shadow-[#436D82]/30",
+            title: "Agilidade & Qualidade",
+            label: "Entrega rápida",
+            description:
+              "Nosso time altamente qualificado garante serviços completos — exames, laudos, treinamentos e programas de segurança — com a agilidade que sua empresa precisa.",
+          },
+          {
+            icon: <HeartPulse className="h-8 w-8" />,
+            color: "from-[#1d6b47] to-[#25D366]",
+            glow: "shadow-[#25D366]/20",
+            title: "Prevenção & Bem-estar",
+            label: "Foco em saúde",
+            description:
+              "Mais do que cumprir exigências legais, promovemos a prevenção ativa e o bem-estar dos colaboradores, reduzindo riscos e aumentando a produtividade.",
+          },
+          {
+            icon: <Handshake className="h-8 w-8" />,
+            color: "from-[#5a3a8a] to-[#9b6eca]",
+            glow: "shadow-purple-500/20",
+            title: "Parceria & Confiança",
+            label: "Atendimento personalizado",
+            description:
+              "Valorizamos a parceria com nossos clientes, oferecendo soluções personalizadas e atendimento diferenciado para cada realidade empresarial.",
+          },
+        ].map((card, i) => (
+          <motion.div
+            key={i}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: i * 0.15 }}
+            whileHover={{ y: -6, transition: { duration: 0.2 } }}
+            className={`relative bg-white/5 border border-white/10 rounded-3xl p-8 backdrop-blur-sm shadow-xl ${card.glow} hover:border-white/20 transition-all group`}
           >
-            Seja nosso parceiro
-          </Button>
-        </div>
+            <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${card.color} flex items-center justify-center text-white mb-6 shadow-lg`}>
+              {card.icon}
+            </div>
+            <span className="text-xs font-semibold tracking-widest text-white/40 uppercase mb-2 block">
+              {card.label}
+            </span>
+            <h3 className="text-xl font-bold text-white mb-4">{card.title}</h3>
+            <p className="text-white/60 leading-relaxed text-sm">{card.description}</p>
+            {/* Bottom accent line */}
+            <div className={`absolute bottom-0 left-8 right-8 h-0.5 rounded-full bg-gradient-to-r ${card.color} opacity-0 group-hover:opacity-60 transition-opacity`} />
+          </motion.div>
+        ))}
       </div>
+
+      {/* Stats row */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6, delay: 0.3 }}
+        className="grid grid-cols-3 gap-4 mb-20 border-y border-white/10 py-12 max-w-3xl mx-auto"
+      >
+        {[
+          { value: "100%", label: "Exames na clínica", sub: "exceto raio-X" },
+          { value: "Gratuito", label: "Estacionamento", sub: "amplo e no local" },
+          { value: "Ágil", label: "Atendimento", sub: "preço competitivo" },
+        ].map((stat, i) => (
+          <div key={i} className="text-center">
+            <div className="text-3xl md:text-4xl font-bold text-[#7ecbe0] mb-1">{stat.value}</div>
+            <div className="text-white font-semibold text-sm mb-0.5">{stat.label}</div>
+            <div className="text-white/40 text-xs">{stat.sub}</div>
+          </div>
+        ))}
+      </motion.div>
+
+      {/* CTA */}
+      <motion.div
+        initial={{ opacity: 0, scale: 0.95 }}
+        whileInView={{ opacity: 1, scale: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5, delay: 0.4 }}
+        className="text-center"
+      >
+        <p className="text-white/50 text-sm mb-6 uppercase tracking-widest font-medium">
+          Pronto para proteger sua equipe?
+        </p>
+        <PulseButton
+          className="rounded-full bg-[#25D366] hover:bg-[#1db954] text-white h-18 px-12 text-xl font-bold shadow-2xl shadow-[#25D366]/40 py-5"
+          onClick={() => window.open(WHATSAPP_LINK, "_blank")}
+          pulseColor="#25D366"
+        >
+          <FaWhatsapp className="mr-3 h-7 w-7" />
+          Seja nosso parceiro — fale agora
+        </PulseButton>
+      </motion.div>
     </div>
   </section>
 );
@@ -385,14 +518,16 @@ const Contact = () => (
           <p className="text-muted-foreground mb-8">
             Tire suas dúvidas ou solicite um orçamento diretamente pelo nosso WhatsApp com um de nossos especialistas.
           </p>
-          <Button
-            size="lg"
-            className="rounded-full bg-[#25D366] hover:bg-[#128C7E] text-white w-full h-14 text-lg"
-            onClick={() => window.open(WHATSAPP_LINK, "_blank")}
-          >
-            <FaWhatsapp className="mr-2 h-5 w-5" />
-            Entre em contato
-          </Button>
+          <div className="w-full flex justify-center">
+            <PulseButton
+              className="rounded-full bg-[#25D366] hover:bg-[#1db954] text-white w-full h-14 text-lg font-bold"
+              onClick={() => window.open(WHATSAPP_LINK, "_blank")}
+              pulseColor="#25D366"
+            >
+              <FaWhatsapp className="mr-2 h-6 w-6" />
+              Entre em contato
+            </PulseButton>
+          </div>
         </div>
       </div>
     </div>
