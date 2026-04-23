@@ -91,11 +91,24 @@ const Hero = () => (
           className="relative"
         >
           <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 to-transparent rounded-3xl transform rotate-3" />
-          <img
-            src="https://opussst.com/wp-content/uploads/2025/02/1-1024x1024.png"
-            alt="Profissionais de Saúde"
-            className="relative z-10 w-full max-w-lg mx-auto rounded-3xl shadow-2xl object-cover"
-          />
+          <div className="relative z-10 w-full max-w-lg mx-auto">
+            <img
+              src="https://opussst.com/wp-content/uploads/2025/02/1-1024x1024.png"
+              alt="Profissionais de Saúde"
+              className="w-full rounded-3xl shadow-2xl object-cover"
+            />
+            <div className="absolute inset-0 rounded-3xl bg-gradient-to-t from-primary/60 via-primary/10 to-transparent" />
+            <div className="absolute bottom-6 left-0 right-0 flex flex-col items-center z-20">
+              <img
+                src="https://opussst.com/wp-content/uploads/2025/02/logo-02-1024x576.png"
+                alt="Opus SST"
+                className="h-16 w-auto object-contain drop-shadow-xl brightness-0 invert"
+              />
+              <p className="text-white text-xs tracking-widest font-semibold mt-1 drop-shadow-lg opacity-90">
+                SAÚDE E SEGURANÇA DO TRABALHO
+              </p>
+            </div>
+          </div>
         </motion.div>
       </div>
     </div>
