@@ -133,6 +133,20 @@
   --ring: 200 32% 39%;
 }
 
+@keyframes soft-glow-green {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+  50%       { box-shadow: 0 0 18px 6px rgba(37, 211, 102, 0.30); }
+}
+
+@keyframes soft-glow-primary {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(67, 109, 130, 0); }
+  50%       { box-shadow: 0 0 18px 6px rgba(67, 109, 130, 0.35); }
+}
+
+.btn-glow-green   { animation: soft-glow-green   2.8s ease-in-out infinite; }
+.btn-glow-primary { animation: soft-glow-primary  2.8s ease-in-out infinite; }
+.btn-glow-white   { animation: none; }
+
 @layer base {
   * {
     @apply border-border;

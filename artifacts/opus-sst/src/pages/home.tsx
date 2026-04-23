@@ -25,27 +25,29 @@ const PulseButton = ({
   children,
   onClick,
   className = "",
-  pulseColor = "#436D82",
+  glowVariant = "green",
 }: {
   children: React.ReactNode;
   onClick: () => void;
   className?: string;
-  pulseColor?: string;
-}) => (
-  <div className="relative inline-flex">
-    <span
-      className="absolute inset-0 rounded-full animate-ping opacity-25 pointer-events-none"
-      style={{ backgroundColor: pulseColor }}
-    />
+  glowVariant?: "green" | "primary" | "none";
+}) => {
+  const glowClass =
+    glowVariant === "green"
+      ? "btn-glow-green"
+      : glowVariant === "primary"
+      ? "btn-glow-primary"
+      : "";
+  return (
     <Button
       size="lg"
-      className={className}
+      className={`${className} ${glowClass}`}
       onClick={onClick}
     >
       {children}
     </Button>
-  </div>
-);
+  );
+};
 
 const WHATSAPP_LINK = "http://wa.me/5545999562756?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es.%20Voc%C3%AA%20pode%20me%20ajudar?%20";
 
@@ -112,7 +114,7 @@ const Hero = () => (
               <PulseButton
                 className="rounded-full bg-[#25D366] hover:bg-[#1db954] text-white text-base h-16 px-10 text-lg font-bold shadow-xl shadow-[#25D366]/40"
                 onClick={() => window.open(WHATSAPP_LINK, "_blank")}
-                pulseColor="#25D366"
+                glowVariant="green"
               >
                 <FaWhatsapp className="mr-3 h-6 w-6" />
                 Fale com um de nossos especialistas
@@ -197,6 +199,7 @@ const Services = () => (
               <PulseButton
                 className="w-full rounded-full h-12 bg-primary hover:bg-primary/90 text-white"
                 onClick={() => window.open(WHATSAPP_LINK, "_blank")}
+                glowVariant="primary"
               >
                 <FaWhatsapp className="mr-2 h-4 w-4" />
                 Agendar Exame
@@ -246,6 +249,7 @@ const Services = () => (
               <PulseButton
                 className="w-full rounded-full h-12 bg-primary hover:bg-primary/90 text-white"
                 onClick={() => window.open(WHATSAPP_LINK, "_blank")}
+                glowVariant="primary"
               >
                 <FaWhatsapp className="mr-2 h-4 w-4" />
                 Solicitar Proposta
@@ -269,7 +273,7 @@ const Credenciamento = () => (
       <PulseButton
         className="rounded-full h-16 px-10 bg-white text-primary font-bold text-lg hover:bg-white/90"
         onClick={() => window.open(WHATSAPP_LINK, "_blank")}
-        pulseColor="#ffffff"
+        glowVariant="none"
       >
         <FaWhatsapp className="mr-3 h-5 w-5 text-[#25D366]" />
         Clique aqui e faça o credenciamento da sua empresa!
@@ -403,7 +407,7 @@ const About = () => (
         <PulseButton
           className="rounded-full bg-[#25D366] hover:bg-[#1db954] text-white h-18 px-12 text-xl font-bold shadow-2xl shadow-[#25D366]/40 py-5"
           onClick={() => window.open(WHATSAPP_LINK, "_blank")}
-          pulseColor="#25D366"
+          glowVariant="green"
         >
           <FaWhatsapp className="mr-3 h-7 w-7" />
           Seja nosso parceiro — fale agora
@@ -522,7 +526,7 @@ const Contact = () => (
             <PulseButton
               className="rounded-full bg-[#25D366] hover:bg-[#1db954] text-white w-full h-14 text-lg font-bold"
               onClick={() => window.open(WHATSAPP_LINK, "_blank")}
-              pulseColor="#25D366"
+              glowVariant="green"
             >
               <FaWhatsapp className="mr-2 h-6 w-6" />
               Entre em contato
