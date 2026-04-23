@@ -40,7 +40,7 @@ const Navbar = () => (
       <div className="hidden md:flex items-center gap-4">
         <div className="text-xs text-secondary flex items-center gap-1">
           <MapPin className="h-3 w-3" />
-          Florianópolis/SC
+          Florianópolis-SC
         </div>
         <Button
           onClick={() => window.open(WHATSAPP_LINK, "_blank")}
