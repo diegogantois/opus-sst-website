@@ -21,12 +21,12 @@ const WHATSAPP_LINK = "http://wa.me/5545999562756?text=Ol%C3%A1!%20Vim%20pelo%20
 
 const Navbar = () => (
   <header className="sticky top-0 z-50 w-full border-b bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/60">
-    <div className="container mx-auto px-4 h-20 flex items-center justify-between">
+    <div className="container mx-auto px-4 h-28 flex items-center justify-between">
       <a href="#" className="flex items-center">
         <img
           src="https://opussst.com/wp-content/uploads/2025/02/logo-02-1024x576.png"
           alt="Opus SST Logo"
-          className="h-12 w-auto object-contain"
+          className="h-20 w-auto object-contain"
         />
       </a>
       <nav className="hidden lg:flex items-center gap-6">
