@@ -100,8 +100,8 @@ const Hero = () => (
             transition={{ duration: 0.6 }}
           >
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-white/90 border border-white/20 text-sm font-medium mb-6">
-              <Shield className="h-4 w-4" />
-              Especialistas em Saúde Corporativa
+              <MapPin className="h-4 w-4" />
+              Florianópolis-SC
             </div>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6 text-white">
               Medicina e Segurança do Trabalho com{" "}
