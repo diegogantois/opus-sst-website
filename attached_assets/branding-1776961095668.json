@@ -1,0 +1,150 @@
+{
+  "colorScheme": "light",
+  "fonts": [
+    {
+      "family": "Poppins",
+      "role": "heading"
+    },
+    {
+      "family": "Roboto",
+      "role": "body"
+    }
+  ],
+  "colors": {
+    "primary": "#CC3366",
+    "secondary": "#69727D",
+    "accent": "#436D82",
+    "background": "#FFFFFF",
+    "textPrimary": "#436D82",
+    "link": "#436D82"
+  },
+  "typography": {
+    "fontFamilies": {
+      "primary": "Roboto",
+      "heading": "Poppins"
+    },
+    "fontStacks": {
+      "heading": [
+        "-apple-system",
+        "BlinkMacSystemFont",
+        "Segoe UI",
+        "Roboto",
+        "Helvetica Neue",
+        "Arial",
+        "Noto Sans",
+        "sans-serif",
+        "Apple Color Emoji",
+        "Segoe UI Emoji",
+        "Segoe UI Symbol",
+        "Noto Color Emoji"
+      ],
+      "body": [
+        "-apple-system",
+        "BlinkMacSystemFont",
+        "Segoe UI",
+        "Roboto",
+        "Helvetica Neue",
+        "Arial",
+        "Noto Sans",
+        "sans-serif",
+        "Apple Color Emoji",
+        "Segoe UI Emoji",
+        "Segoe UI Symbol",
+        "Noto Color Emoji"
+      ],
+      "paragraph": [
+        "Roboto",
+        "sans-serif"
+      ]
+    },
+    "fontSizes": {
+      "h1": "16px",
+      "h2": "14px",
+      "body": "18px"
+    }
+  },
+  "spacing": {
+    "baseUnit": 4,
+    "borderRadius": "3px"
+  },
+  "components": {
+    "buttonPrimary": {
+      "background": "#436D82",
+      "textColor": "#FFFFFF",
+      "borderRadius": "26px",
+      "borderRadiusCorners": {
+        "topLeft": "26px",
+        "topRight": "26px",
+        "bottomRight": "26px",
+        "bottomLeft": "26px"
+      },
+      "shadow": "none"
+    },
+    "buttonSecondary": {
+      "background": "#E9E9E9",
+      "textColor": "#333333",
+      "borderRadius": "0px",
+      "borderRadiusCorners": {
+        "topLeft": "0px",
+        "topRight": "0px",
+        "bottomRight": "0px",
+        "bottomLeft": "0px"
+      },
+      "shadow": "none"
+    }
+  },
+  "images": {
+    "logo": "https://opussst.com/wp-content/uploads/2025/02/logo-02-1024x576.png",
+    "favicon": "https://opussst.com/wp-content/uploads/2025/02/cropped-logo-03-32x32.png",
+    "ogImage": null
+  },
+  "__llm_logo_reasoning": {
+    "selectedIndex": 0,
+    "reasoning": "Selected #0 because it matches the favicon and is the most prominent logo on the site, despite being located in the body rather than the header.",
+    "confidence": 0.8,
+    "source": "llm"
+  },
+  "__llm_button_reasoning": {
+    "primary": {
+      "index": 4,
+      "text": "Entre em contato e tire suas dúvidas",
+      "reasoning": "Button #4 is selected as the primary CTA because it uses the vibrant brand color #436D82, which is consistent with the site's accent color, and has action-oriented text 'Entre em contato e tire suas dúvidas'."
+    },
+    "secondary": {
+      "index": 2,
+      "text": "Entre em contato e tire suas dúvidas",
+      "reasoning": "Button #2 is chosen as the secondary CTA because it has a different background color (#E9E9E9) from the primary button and offers a similar action-oriented text, making it a suitable secondary option."
+    },
+    "confidence": 0.95
+  },
+  "personality": {
+    "tone": "modern",
+    "energy": "medium",
+    "targetAudience": "business professionals"
+  },
+  "designSystem": {
+    "framework": "custom",
+    "componentLibrary": ""
+  },
+  "confidence": {
+    "buttons": 0.95,
+    "colors": 0.9,
+    "overall": 0.925
+  },
+  "__llm_metadata": {
+    "logoSelection": {
+      "llmCalled": true,
+      "llmSucceeded": true,
+      "finalSource": "llm",
+      "rawLogoSelection": {
+        "selectedLogoIndex": 0,
+        "selectedLogoReasoning": "Selected #0 because it matches the favicon and is the most prominent logo on the site, despite being located in the body rather than the header.",
+        "confidence": 0.8
+      }
+    },
+    "buttonClassification": {
+      "llmCalled": true,
+      "llmSucceeded": true
+    }
+  }
+}

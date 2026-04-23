@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Opus SST - Saúde e Segurança do Trabalho"
+version = "1.0.0"
+id = "artifacts/opus-sst"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25052
+
+[services.development]
+run = "pnpm --filter @workspace/opus-sst run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/opus-sst", "run", "build" ]
+publicDir = "artifacts/opus-sst/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25052"
+BASE_PATH = "/"
