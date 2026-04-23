@@ -16,6 +16,7 @@ import {
   Mail,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { BeamsBackground } from "@/components/BeamsBackground";
 
 const WHATSAPP_LINK = "http://wa.me/5545999562756?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es.%20Voc%C3%AA%20pode%20me%20ajudar?%20";
 
@@ -55,64 +56,70 @@ const Navbar = () => (
 );
 
 const Hero = () => (
-  <section id="inicio" className="relative pt-20 pb-32 lg:pt-32 lg:pb-48 overflow-hidden bg-muted/30">
-    <div className="container mx-auto px-4 relative z-10">
-      <div className="grid lg:grid-cols-2 gap-12 items-center">
-        <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6 }}
-        >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6">
-            <Shield className="h-4 w-4" />
-            Especialistas em Saúde Corporativa
-          </div>
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6 text-foreground">
-            Medicina e Segurança do Trabalho com <span className="text-primary">Qualidade e Agilidade</span>
-          </h1>
-          <p className="text-lg text-muted-foreground mb-8 leading-relaxed max-w-xl">
-            A Opus SST é a sua parceira estratégica para garantir a segurança e a saúde ocupacional da sua empresa. Contamos com uma equipe especializada e serviços completos para que sua empresa esteja sempre em conformidade com a legislação trabalhista.
-          </p>
-          <div className="flex flex-wrap gap-4">
-            <Button
-              size="lg"
-              className="rounded-full bg-primary hover:bg-primary/90 text-white text-base h-14 px-8"
-              onClick={() => window.open(WHATSAPP_LINK, "_blank")}
-            >
-              Fale com um de nossos especialistas
-              <ChevronRight className="ml-2 h-5 w-5" />
-            </Button>
-          </div>
-        </motion.div>
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="relative"
-        >
-          <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 to-transparent rounded-3xl transform rotate-3" />
-          <div className="relative z-10 w-full max-w-lg mx-auto">
-            <img
-              src="https://opussst.com/wp-content/uploads/2025/02/1-1024x1024.png"
-              alt="Profissionais de Saúde"
-              className="w-full rounded-3xl shadow-2xl object-cover"
-            />
-            <div className="absolute inset-0 rounded-3xl bg-gradient-to-t from-primary/60 via-primary/10 to-transparent" />
-            <div className="absolute bottom-6 left-0 right-0 flex flex-col items-center z-20">
-              <img
-                src="https://opussst.com/wp-content/uploads/2025/02/logo-02-1024x576.png"
-                alt="Opus SST"
-                className="h-16 w-auto object-contain drop-shadow-xl brightness-0 invert"
-              />
-              <p className="text-white text-xs tracking-widest font-semibold mt-1 drop-shadow-lg opacity-90">
-                SAÚDE E SEGURANÇA DO TRABALHO
-              </p>
+  <BeamsBackground
+    intensity="strong"
+    className="pt-20 pb-32 lg:pt-32 lg:pb-48"
+  >
+    <section id="inicio">
+      <div className="container mx-auto px-4">
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6 }}
+          >
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-white/90 border border-white/20 text-sm font-medium mb-6">
+              <Shield className="h-4 w-4" />
+              Especialistas em Saúde Corporativa
             </div>
-          </div>
-        </motion.div>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6 text-white">
+              Medicina e Segurança do Trabalho com{" "}
+              <span className="text-[#7ecbe0]">Qualidade e Agilidade</span>
+            </h1>
+            <p className="text-lg text-white/70 mb-8 leading-relaxed max-w-xl">
+              A Opus SST é a sua parceira estratégica para garantir a segurança e a saúde ocupacional da sua empresa. Contamos com uma equipe especializada e serviços completos para que sua empresa esteja sempre em conformidade com a legislação trabalhista.
+            </p>
+            <div className="flex flex-wrap gap-4">
+              <Button
+                size="lg"
+                className="rounded-full bg-[#436D82] hover:bg-[#355a6d] text-white text-base h-14 px-8 shadow-lg shadow-[#436D82]/40"
+                onClick={() => window.open(WHATSAPP_LINK, "_blank")}
+              >
+                Fale com um de nossos especialistas
+                <ChevronRight className="ml-2 h-5 w-5" />
+              </Button>
+            </div>
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="relative"
+          >
+            <div className="absolute inset-0 bg-gradient-to-tr from-[#436D82]/40 to-transparent rounded-3xl transform rotate-3" />
+            <div className="relative z-10 w-full max-w-lg mx-auto">
+              <img
+                src="https://opussst.com/wp-content/uploads/2025/02/1-1024x1024.png"
+                alt="Profissionais de Saúde"
+                className="w-full rounded-3xl shadow-2xl object-cover ring-1 ring-white/10"
+              />
+              <div className="absolute inset-0 rounded-3xl bg-gradient-to-t from-[#0b1f2a]/80 via-[#436D82]/10 to-transparent" />
+              <div className="absolute bottom-6 left-0 right-0 flex flex-col items-center z-20">
+                <img
+                  src="https://opussst.com/wp-content/uploads/2025/02/logo-02-1024x576.png"
+                  alt="Opus SST"
+                  className="h-16 w-auto object-contain drop-shadow-xl brightness-0 invert"
+                />
+                <p className="text-white text-xs tracking-widest font-semibold mt-1 drop-shadow-lg opacity-90">
+                  SAÚDE E SEGURANÇA DO TRABALHO
+                </p>
+              </div>
+            </div>
+          </motion.div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </BeamsBackground>
 );
 
 const Services = () => (
