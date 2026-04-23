@@ -184,110 +184,161 @@ const Hero = () => (
 );
 
 const Services = () => (
-  <section id="servicos" className="py-24 bg-white">
+  <section id="servicos" className="py-28 bg-gradient-to-b from-slate-50 via-white to-slate-50/60">
     <div className="container mx-auto px-4">
-      <div className="text-center mb-16">
-        <h2 className="text-3xl md:text-4xl font-bold mb-4">NOSSOS SERVIÇOS</h2>
-        <div className="w-24 h-1 bg-primary mx-auto rounded-full" />
-      </div>
-      
-      <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
-        <motion.div
-          id="medicina"
-          whileHover={{ y: -5 }}
-          className="rounded-3xl border bg-card text-card-foreground shadow-sm overflow-hidden flex flex-col"
-        >
-          <div className="h-64 overflow-hidden relative">
-            <div className="absolute inset-0 bg-primary/10 mix-blend-multiply z-10" />
-            <img
-              src="https://opussst.com/wp-content/uploads/2025/02/freepik__expand__31439-768x1024.png"
-              alt="Medicina Ocupacional"
-              className="w-full h-full object-cover"
-            />
-            <div className="absolute bottom-4 left-4 z-20 bg-white/90 backdrop-blur p-3 rounded-2xl flex items-center gap-3 shadow-lg">
-              <div className="bg-primary text-white p-2 rounded-xl">
-                <Stethoscope className="h-6 w-6" />
-              </div>
-              <h3 className="font-bold text-lg">Medicina Ocupacional</h3>
-            </div>
-          </div>
-          <div className="p-8 flex-1 flex flex-col">
-            <ul className="space-y-4 mb-8 flex-1">
-              {[
-                "ASO (Atestado de Saúde Ocupacional)",
-                "Exames Complementares realizados na clínica: Acuidade visual, Audiometria, Avaliação psicossocial, Eletrocardiograma, Eletroencefalograma, Espirometria e Exames laboratoriais.",
-                "AMA (Atestado de Manipulação de Alimentos)",
-                "Exame Toxicológico para Motoristas de Categorias C, D e E"
-              ].map((item, i) => (
-                <li key={i} className="flex items-start gap-3 text-muted-foreground">
-                  <CheckCircle2 className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-            <div className="w-full flex justify-center">
-              <PulseButton
-                className="w-full rounded-full h-12 bg-primary hover:bg-primary/90 text-white"
-                onClick={() => window.open(WHATSAPP_LINK, "_blank")}
-                glowVariant="primary"
-              >
-                <FaWhatsapp className="mr-2 h-4 w-4" />
-                Agendar Exame
-              </PulseButton>
-            </div>
-          </div>
-        </motion.div>
 
-        <motion.div
-          id="seguranca"
-          whileHover={{ y: -5 }}
-          className="rounded-3xl border bg-card text-card-foreground shadow-sm overflow-hidden flex flex-col"
-        >
-          <div className="h-64 overflow-hidden relative">
-            <div className="absolute inset-0 bg-primary/10 mix-blend-multiply z-10" />
-            <img
-              src="https://opussst.com/wp-content/uploads/2025/02/freepik__expand__59427-768x1024.png"
-              alt="Segurança do Trabalho"
-              className="w-full h-full object-cover object-top"
-            />
-            <div className="absolute bottom-4 left-4 z-20 bg-white/90 backdrop-blur p-3 rounded-2xl flex items-center gap-3 shadow-lg">
-              <div className="bg-primary text-white p-2 rounded-xl">
-                <Shield className="h-6 w-6" />
-              </div>
-              <h3 className="font-bold text-lg">Segurança do Trabalho</h3>
+      {/* Header */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5 }}
+        className="text-center mb-24"
+      >
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/8 text-primary border border-primary/15 text-sm font-semibold mb-5">
+          <Stethoscope className="h-3.5 w-3.5" />
+          O que oferecemos
+        </div>
+        <h2 className="text-4xl md:text-5xl font-bold mb-4 tracking-tight">Nossos Serviços</h2>
+        <p className="text-muted-foreground text-lg max-w-xl mx-auto leading-relaxed">
+          Soluções completas para manter sua empresa em conformidade e seus colaboradores protegidos.
+        </p>
+      </motion.div>
+
+      {/* Medicina Ocupacional — image left */}
+      <motion.div
+        id="medicina"
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6 }}
+        className="flex flex-col lg:flex-row items-center gap-16 mb-28"
+      >
+        {/* Image */}
+        <div className="lg:w-[48%] relative">
+          <div className="absolute -inset-3 rounded-[2.5rem] bg-primary/6 -z-10 rotate-1" />
+          <img
+            src="https://opussst.com/wp-content/uploads/2025/02/freepik__expand__31439-768x1024.png"
+            alt="Medicina Ocupacional"
+            className="w-full rounded-3xl shadow-2xl object-cover aspect-[4/3]"
+          />
+          {/* Floating badge */}
+          <div className="absolute -bottom-5 left-6 bg-white rounded-2xl px-4 py-3 flex items-center gap-3 shadow-xl border border-slate-100">
+            <div className="bg-primary text-white p-2.5 rounded-xl shrink-0">
+              <Stethoscope className="h-5 w-5" />
+            </div>
+            <div>
+              <p className="text-[11px] text-muted-foreground font-medium uppercase tracking-wider">Serviço</p>
+              <p className="font-bold text-sm text-foreground">Medicina Ocupacional</p>
             </div>
           </div>
-          <div className="p-8 flex-1 flex flex-col">
-            <ul className="space-y-3 mb-8 flex-1">
-              {[
-                "PCMSO - Programa de Controle Médico de Saúde Ocupacional",
-                "PGR - Programa de Gerenciamento de Riscos",
-                "LTCAT - Laudo Técnico das Condições do Ambiente de Trabalho",
-                "Laudos de Insalubridade e Periculosidade",
-                "PPRA - Programa de Prevenção de Riscos Ambientais",
-                "AET - Análise Ergonômica do Trabalho",
-                "Treinamentos e Cursos Ocupacionais para Normas Regulamentadoras (NRs)",
-                "e-Social"
-              ].map((item, i) => (
-                <li key={i} className="flex items-start gap-3 text-muted-foreground text-sm">
-                  <CheckCircle2 className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-            <div className="w-full flex justify-center">
-              <PulseButton
-                className="w-full rounded-full h-12 bg-primary hover:bg-primary/90 text-white"
-                onClick={() => window.open(WHATSAPP_LINK, "_blank")}
-                glowVariant="primary"
+        </div>
+
+        {/* Content */}
+        <div className="lg:w-[52%] pt-6 lg:pt-0">
+          <span className="text-xs font-bold tracking-widest text-primary uppercase mb-3 block">
+            Medicina do Trabalho
+          </span>
+          <h3 className="text-3xl md:text-4xl font-bold mb-5 leading-tight">
+            Cuidando da saúde de quem faz sua empresa funcionar
+          </h3>
+          <p className="text-muted-foreground mb-8 leading-relaxed text-base">
+            Realizamos todos os exames e emitimos os documentos necessários para manter sua empresa em plena conformidade com a legislação trabalhista — com agilidade e qualidade.
+          </p>
+          {/* Service tags */}
+          <div className="flex flex-wrap gap-2 mb-10">
+            {[
+              "ASO", "Acuidade Visual", "Audiometria", "Avaliação Psicossocial",
+              "Eletrocardiograma", "Eletroencefalograma", "Espirometria",
+              "Exames Laboratoriais", "AMA", "Exame Toxicológico (C, D e E)",
+            ].map((tag) => (
+              <span
+                key={tag}
+                className="bg-primary/6 text-primary text-xs font-semibold px-3 py-1.5 rounded-full border border-primary/12"
               >
-                <FaWhatsapp className="mr-2 h-4 w-4" />
-                Solicitar Proposta
-              </PulseButton>
+                {tag}
+              </span>
+            ))}
+          </div>
+          <PulseButton
+            className="rounded-full h-13 px-8 bg-primary hover:bg-primary/90 text-white font-semibold text-base py-3.5"
+            onClick={() => window.open(WHATSAPP_LINK, "_blank")}
+            glowVariant="primary"
+          >
+            <FaWhatsapp className="mr-2.5 h-5 w-5" />
+            Agendar Exame
+          </PulseButton>
+        </div>
+      </motion.div>
+
+      {/* Divider */}
+      <div className="w-full h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent mb-28" />
+
+      {/* Segurança do Trabalho — image right */}
+      <motion.div
+        id="seguranca"
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6 }}
+        className="flex flex-col lg:flex-row-reverse items-center gap-16"
+      >
+        {/* Image */}
+        <div className="lg:w-[48%] relative">
+          <div className="absolute -inset-3 rounded-[2.5rem] bg-[#7ecbe0]/10 -z-10 -rotate-1" />
+          <img
+            src="https://opussst.com/wp-content/uploads/2025/02/freepik__expand__59427-768x1024.png"
+            alt="Segurança do Trabalho"
+            className="w-full rounded-3xl shadow-2xl object-cover object-top aspect-[4/3]"
+          />
+          {/* Floating badge */}
+          <div className="absolute -bottom-5 right-6 bg-white rounded-2xl px-4 py-3 flex items-center gap-3 shadow-xl border border-slate-100">
+            <div className="bg-primary text-white p-2.5 rounded-xl shrink-0">
+              <Shield className="h-5 w-5" />
+            </div>
+            <div>
+              <p className="text-[11px] text-muted-foreground font-medium uppercase tracking-wider">Serviço</p>
+              <p className="font-bold text-sm text-foreground">Segurança do Trabalho</p>
             </div>
           </div>
-        </motion.div>
-      </div>
+        </div>
+
+        {/* Content */}
+        <div className="lg:w-[52%] pt-6 lg:pt-0">
+          <span className="text-xs font-bold tracking-widest text-primary uppercase mb-3 block">
+            Segurança &amp; Conformidade
+          </span>
+          <h3 className="text-3xl md:text-4xl font-bold mb-5 leading-tight">
+            Prevenção de riscos e conformidade legal para o seu negócio
+          </h3>
+          <p className="text-muted-foreground mb-8 leading-relaxed text-base">
+            Desenvolvemos todos os programas e laudos exigidos pelas normas regulamentadoras, protegendo seus colaboradores e evitando passivos trabalhistas.
+          </p>
+          {/* Service tags */}
+          <div className="flex flex-wrap gap-2 mb-10">
+            {[
+              "PCMSO", "PGR", "LTCAT", "Insalubridade e Periculosidade",
+              "PPRA", "AET", "Treinamentos NRs", "e-Social",
+            ].map((tag) => (
+              <span
+                key={tag}
+                className="bg-primary/6 text-primary text-xs font-semibold px-3 py-1.5 rounded-full border border-primary/12"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+          <PulseButton
+            className="rounded-full h-13 px-8 bg-primary hover:bg-primary/90 text-white font-semibold text-base py-3.5"
+            onClick={() => window.open(WHATSAPP_LINK, "_blank")}
+            glowVariant="primary"
+          >
+            <FaWhatsapp className="mr-2.5 h-5 w-5" />
+            Solicitar Proposta
+          </PulseButton>
+        </div>
+      </motion.div>
+
     </div>
   </section>
 );
