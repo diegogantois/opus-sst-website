@@ -66,6 +66,7 @@ const Navbar = () => (
         <a href="#medicina" className="text-sm font-medium hover:text-primary transition-colors">Medicina Ocupacional</a>
         <a href="#seguranca" className="text-sm font-medium hover:text-primary transition-colors">Segurança do Trabalho</a>
         <a href="#sobre" className="text-sm font-medium hover:text-primary transition-colors">A Opus</a>
+        <a href="#galeria" className="text-sm font-medium hover:text-primary transition-colors">Nosso Espaço</a>
         <a href="#diferencial" className="text-sm font-medium hover:text-primary transition-colors">Diferencial</a>
         <a href="#contato" className="text-sm font-medium hover:text-primary transition-colors">Contato</a>
       </nav>
@@ -597,7 +598,7 @@ const CLINIC_PHOTOS = [
 ];
 
 const Galeria = () => (
-  <section className="py-20 bg-white">
+  <section id="galeria" className="py-20 bg-white">
     <div className="container mx-auto px-4">
 
       {/* Header */}
