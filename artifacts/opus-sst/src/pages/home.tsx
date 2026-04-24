@@ -344,21 +344,72 @@ const Services = () => (
 );
 
 const Credenciamento = () => (
-  <section className="py-16 bg-primary text-primary-foreground relative overflow-hidden">
-    <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-white via-transparent to-transparent" />
-    <div className="container mx-auto px-4 text-center relative z-10">
-      <h2 className="text-3xl md:text-4xl font-bold mb-6">Credenciamento de empresas</h2>
-      <p className="text-lg md:text-xl opacity-90 mb-8 max-w-2xl mx-auto">
-        Junte-se às empresas que já confiam na Opus SST para cuidar da saúde de seus colaboradores.
-      </p>
-      <PulseButton
-        className="rounded-full h-16 px-10 bg-white text-primary font-bold text-lg hover:bg-white/90"
-        onClick={() => window.open(WHATSAPP_LINK, "_blank")}
-        glowVariant="none"
-      >
-        <FaWhatsapp className="mr-3 h-5 w-5 text-[#25D366]" />
-        Clique aqui e faça o credenciamento da sua empresa!
-      </PulseButton>
+  <section className="relative overflow-hidden bg-primary text-primary-foreground">
+    {/* Dot grid texture */}
+    <div
+      className="absolute inset-0 opacity-[0.06] pointer-events-none"
+      style={{
+        backgroundImage: "radial-gradient(circle at 1.5px 1.5px, white 1.5px, transparent 0)",
+        backgroundSize: "28px 28px",
+      }}
+    />
+    {/* Glow blobs */}
+    <div className="absolute top-0 right-1/4 w-80 h-80 bg-white/10 rounded-full blur-3xl pointer-events-none" />
+    <div className="absolute bottom-0 left-0 w-56 h-56 bg-[#7ecbe0]/15 rounded-full blur-2xl pointer-events-none" />
+
+    <div className="container mx-auto px-4 py-16 relative z-10">
+      <div className="grid md:grid-cols-[1fr_300px] gap-10 items-center max-w-5xl mx-auto">
+
+        {/* Left: copy */}
+        <div>
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/15 border border-white/25 text-white/80 text-xs font-bold tracking-widest uppercase mb-5">
+            <Building className="h-3 w-3" />
+            Credenciamento Empresarial
+          </div>
+          <h2 className="text-3xl md:text-4xl font-bold mb-4 leading-tight">
+            Proteja sua equipe.<br />
+            <span className="text-[#7ecbe0]">Cumpra a legislação.</span>
+          </h2>
+          <p className="text-white/75 text-base mb-8 max-w-lg leading-relaxed">
+            Junte-se às empresas que já confiam na Opus SST para cuidar da saúde de seus colaboradores — com agilidade, qualidade e preço competitivo.
+          </p>
+          <div className="flex flex-wrap gap-2.5">
+            {[
+              "Processo ágil",
+              "Atendimento personalizado",
+              "Documentação completa",
+            ].map((chip) => (
+              <span
+                key={chip}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold bg-white/12 border border-white/20 px-3 py-1.5 rounded-full text-white/85"
+              >
+                <CheckCircle2 className="h-3 w-3 text-[#7ecbe0] shrink-0" />
+                {chip}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {/* Right: CTA card */}
+        <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-3xl p-7 text-center shadow-xl">
+          <div className="w-14 h-14 bg-[#25D366] rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg shadow-[#25D366]/30">
+            <FaWhatsapp className="h-7 w-7 text-white" />
+          </div>
+          <p className="text-white font-bold text-lg mb-1">Fale com a gente</p>
+          <p className="text-white/55 text-sm mb-6 leading-snug">
+            Credenciamento rápido<br />e sem burocracia
+          </p>
+          <PulseButton
+            className="rounded-2xl h-12 px-5 bg-[#25D366] hover:bg-[#1db954] text-white font-bold text-sm w-full"
+            onClick={() => window.open(WHATSAPP_LINK, "_blank")}
+            glowVariant="green"
+          >
+            <FaWhatsapp className="mr-2 h-4 w-4" />
+            Credenciar minha empresa
+          </PulseButton>
+        </div>
+
+      </div>
     </div>
   </section>
 );
