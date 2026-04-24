@@ -621,7 +621,7 @@ const Galeria = () => (
       </motion.div>
 
       {/* 4-column uniform photo strip */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 max-w-5xl mx-auto">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         {CLINIC_PHOTOS.map((src, i) => (
           <motion.div
             key={i}
@@ -630,7 +630,7 @@ const Galeria = () => (
             viewport={{ once: true }}
             transition={{ duration: 0.45, delay: i * 0.08 }}
             className="group relative overflow-hidden rounded-xl shadow-sm hover:shadow-lg transition-shadow duration-300 bg-slate-100"
-            style={{ aspectRatio: "3/4" }}
+            style={{ aspectRatio: "4/5" }}
           >
             <img
               src={src}
