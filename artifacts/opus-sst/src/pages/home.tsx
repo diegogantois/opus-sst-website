@@ -702,57 +702,62 @@ const NAV_LINKS = [
 ];
 
 const Footer = () => (
-  <footer className="bg-white border-t border-slate-200">
-    {/* Main footer body */}
-    <div className="container mx-auto px-4 py-16">
-      <div className="grid md:grid-cols-3 gap-12 md:gap-8">
+  <footer className="bg-white">
+    {/* Top accent bar */}
+    <div className="h-1 w-full bg-gradient-to-r from-[#436D82] via-[#7ecbe0] to-[#436D82]" />
 
-        {/* Col 1: Brand */}
-        <div className="flex flex-col gap-5">
-          <img
-            src="https://opussst.com/wp-content/uploads/2025/02/logo-02-1024x576.png"
-            alt="Opus SST Logo"
-            className="h-20 w-auto object-contain"
-          />
-          <p className="text-xs font-bold tracking-[0.2em] text-slate-400 uppercase">
-            Saúde e Segurança do Trabalho
-          </p>
-          <p className="text-sm text-slate-500 leading-relaxed">
-            Sua parceira estratégica em medicina ocupacional e segurança do trabalho em Florianópolis - SC.
-          </p>
+    {/* Brand strip */}
+    <div className="border-b border-slate-100">
+      <div className="container mx-auto px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
+        <img
+          src="https://opussst.com/wp-content/uploads/2025/02/logo-02-1024x576.png"
+          alt="Opus SST Logo"
+          className="h-28 w-auto object-contain"
+        />
+        <p className="text-slate-400 text-sm max-w-sm text-center md:text-right leading-relaxed">
+          Sua parceira estratégica em medicina ocupacional<br className="hidden md:block" />
+          e segurança do trabalho em Florianópolis - SC.
+        </p>
+      </div>
+    </div>
 
-          {/* Instagram */}
-          <div className="mt-2">
-            <p className="text-xs font-semibold text-slate-400 uppercase tracking-widest mb-3">
-              Siga-nos no Instagram
-            </p>
-            <a
-              href="https://www.instagram.com/opus.sst/"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2.5 group"
-            >
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#f58529] via-[#dd2a7b] to-[#8134af] flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
-                <FaInstagram className="h-5 w-5 text-white" />
-              </div>
-              <span className="text-sm font-semibold text-slate-600 group-hover:text-[#dd2a7b] transition-colors">
-                @opus.sst
-              </span>
-            </a>
-          </div>
+    {/* Main columns */}
+    <div className="container mx-auto px-6 py-12">
+      <div className="grid md:grid-cols-3 gap-10 md:gap-6">
+
+        {/* Col 1: Social */}
+        <div>
+          <p className="text-[11px] font-bold tracking-[0.22em] text-slate-300 uppercase mb-6">Redes Sociais</p>
+          <p className="text-xs text-slate-400 mb-4 leading-relaxed">
+            Siga-nos no Instagram e acompanhe novidades, dicas e conteúdos sobre saúde e segurança do trabalho.
+          </p>
+          <a
+            href="https://www.instagram.com/opus.sst/"
+            target="_blank"
+            rel="noreferrer"
+            className="group inline-flex items-center gap-3 mt-1"
+          >
+            <div className="w-11 h-11 rounded-full bg-primary flex items-center justify-center shadow-md group-hover:bg-[#355870] transition-colors">
+              <FaInstagram className="h-5 w-5 text-white" />
+            </div>
+            <div>
+              <p className="text-[11px] font-bold tracking-widest uppercase text-slate-400 group-hover:text-primary transition-colors leading-none mb-0.5">Siga-nos no Instagram</p>
+              <p className="text-sm font-semibold text-slate-700 group-hover:text-primary transition-colors">@opus.sst</p>
+            </div>
+          </a>
         </div>
 
         {/* Col 2: Navigation */}
         <div>
-          <p className="text-xs font-bold tracking-[0.18em] text-slate-400 uppercase mb-6">Navegação</p>
+          <p className="text-[11px] font-bold tracking-[0.22em] text-slate-300 uppercase mb-6">Navegação</p>
           <ul className="space-y-3">
             {NAV_LINKS.map((link) => (
               <li key={link.label}>
                 <a
                   href={link.href}
-                  className="text-sm text-slate-600 hover:text-primary font-medium transition-colors flex items-center gap-1.5 group"
+                  className="group flex items-center gap-2 text-sm text-slate-500 hover:text-primary font-medium transition-colors"
                 >
-                  <span className="w-1 h-1 rounded-full bg-primary/40 group-hover:bg-primary transition-colors" />
+                  <span className="block w-3 h-px bg-slate-200 group-hover:w-5 group-hover:bg-primary transition-all duration-300" />
                   {link.label}
                 </a>
               </li>
@@ -762,37 +767,46 @@ const Footer = () => (
 
         {/* Col 3: Contact */}
         <div>
-          <p className="text-xs font-bold tracking-[0.18em] text-slate-400 uppercase mb-6">Contato</p>
-          <div className="space-y-4">
+          <p className="text-[11px] font-bold tracking-[0.22em] text-slate-300 uppercase mb-6">Contato</p>
+          <div className="space-y-5">
             <a
               href={WHATSAPP_LINK}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-3 text-sm text-slate-600 hover:text-primary transition-colors group"
+              className="flex items-center gap-3 group"
             >
-              <div className="w-8 h-8 rounded-lg bg-slate-100 group-hover:bg-primary/10 flex items-center justify-center transition-colors">
+              <div className="w-9 h-9 rounded-full bg-primary/10 group-hover:bg-primary/20 flex items-center justify-center shrink-0 transition-colors">
                 <Phone className="h-4 w-4 text-primary" />
               </div>
-              <span className="font-medium">(48) 3050-5910</span>
+              <div>
+                <p className="text-[10px] tracking-widest uppercase text-slate-400 font-semibold">WhatsApp</p>
+                <p className="text-sm font-semibold text-slate-700 group-hover:text-primary transition-colors">(48) 3050-5910</p>
+              </div>
             </a>
             <a
               href="mailto:adm@opussst.com"
-              className="flex items-center gap-3 text-sm text-slate-600 hover:text-primary transition-colors group"
+              className="flex items-center gap-3 group"
             >
-              <div className="w-8 h-8 rounded-lg bg-slate-100 group-hover:bg-primary/10 flex items-center justify-center transition-colors">
+              <div className="w-9 h-9 rounded-full bg-primary/10 group-hover:bg-primary/20 flex items-center justify-center shrink-0 transition-colors">
                 <Mail className="h-4 w-4 text-primary" />
               </div>
-              <span className="font-medium">adm@opussst.com</span>
+              <div>
+                <p className="text-[10px] tracking-widest uppercase text-slate-400 font-semibold">E-mail</p>
+                <p className="text-sm font-semibold text-slate-700 group-hover:text-primary transition-colors">adm@opussst.com</p>
+              </div>
             </a>
-            <div className="flex items-start gap-3 text-sm text-slate-600">
-              <div className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center shrink-0 mt-0.5">
+            <div className="flex items-start gap-3">
+              <div className="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mt-0.5">
                 <MapPin className="h-4 w-4 text-primary" />
               </div>
-              <p className="leading-relaxed">
-                Rodovia José Carlos Daux, 5025<br />
-                Edifício Business Decor — Térreo<br />
-                Saco Grande, Florianópolis - SC
-              </p>
+              <div>
+                <p className="text-[10px] tracking-widest uppercase text-slate-400 font-semibold mb-0.5">Endereço</p>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  Rod. José Carlos Daux, 5025<br />
+                  Ed. Business Decor — Térreo<br />
+                  Saco Grande · Florianópolis - SC
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -801,13 +815,13 @@ const Footer = () => (
     </div>
 
     {/* Bottom bar */}
-    <div className="border-t border-slate-100 bg-slate-50">
-      <div className="container mx-auto px-4 py-5 flex flex-col md:flex-row items-center justify-between gap-2">
+    <div className="border-t border-slate-100">
+      <div className="container mx-auto px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2">
         <p className="text-xs text-slate-400">
           &copy; {new Date().getFullYear()} Opus SST. Todos os direitos reservados.
         </p>
-        <p className="text-xs text-slate-400">
-          Florianópolis — Santa Catarina
+        <p className="text-xs text-slate-300 tracking-wider font-medium uppercase">
+          Florianópolis · SC
         </p>
       </div>
     </div>
