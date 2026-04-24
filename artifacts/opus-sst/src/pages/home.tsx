@@ -823,9 +823,9 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
+        <About />
         <Services />
         <Credenciamento />
-        <About />
         <Diferencial />
         <Contact />
       </main>
