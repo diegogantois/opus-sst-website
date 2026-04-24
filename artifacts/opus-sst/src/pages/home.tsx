@@ -737,7 +737,7 @@ const Contact = () => (
               <p className="text-[11px] font-bold tracking-widest uppercase text-white/40 mb-1">Endereço</p>
               <p className="text-base font-semibold text-white leading-relaxed">
                 Rodovia José Carlos Daux, 5025<br />
-                Edifício Business Decor — Térreo<br />
+                Edifício Business Decor — Térreo - Loja 12<br />
                 Saco Grande, Florianópolis - SC
               </p>
               <div className="mt-3 space-y-1.5 border-t border-white/10 pt-3">
@@ -890,7 +890,7 @@ const Footer = () => (
               </div>
               <p className="text-sm text-slate-500 leading-relaxed">
                 Rod. José Carlos Daux, 5025<br />
-                Ed. Business Decor — Térreo<br />
+                Ed. Business Decor — Térreo - Loja 12<br />
                 Saco Grande · Florianópolis - SC
               </p>
             </div>
