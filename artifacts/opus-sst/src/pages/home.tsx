@@ -542,83 +542,134 @@ const MAPS_DIRECTIONS = "https://www.google.com/maps/dir/?api=1&destination=Rodo
 const MAPS_EMBED = "https://maps.google.com/maps?q=Rodovia+Jos%C3%A9+Carlos+Daux,+5025,+Saco+Grande,+Florian%C3%B3polis,+SC,+Brasil&output=embed&hl=pt-BR&z=15";
 
 const Contact = () => (
-  <section id="contato" className="py-24 bg-secondary text-secondary-foreground">
-    <div className="container mx-auto px-4">
-      <div className="grid md:grid-cols-2 gap-12 max-w-5xl mx-auto items-start">
+  <section id="contato" className="relative overflow-hidden bg-gradient-to-br from-[#0b1f2a] via-[#0f2a38] to-[#0b1f2a] text-white">
+    {/* Dot grid */}
+    <div
+      className="absolute inset-0 opacity-[0.035] pointer-events-none"
+      style={{
+        backgroundImage: "radial-gradient(circle at 1.5px 1.5px, white 1.5px, transparent 0)",
+        backgroundSize: "36px 36px",
+      }}
+    />
+    {/* Glow accents */}
+    <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#436D82]/15 rounded-full blur-3xl pointer-events-none" />
+    <div className="absolute bottom-0 left-0 w-72 h-72 bg-[#25D366]/8 rounded-full blur-3xl pointer-events-none" />
 
-        {/* Left: contact info */}
-        <div>
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">Fale Conosco</h2>
-          <p className="opacity-80 mb-10 text-base leading-relaxed">
-            Estamos prontos para atender sua empresa e oferecer as melhores soluções em saúde e segurança do trabalho.
-          </p>
+    <div className="relative z-10 container mx-auto px-4 py-24">
 
-          <div className="space-y-6 mb-10">
-            <div className="flex items-start gap-4">
-              <div className="bg-white/10 p-3 rounded-full shrink-0">
-                <Phone className="h-5 w-5" />
-              </div>
-              <div>
-                <p className="text-xs opacity-60 uppercase tracking-widest font-semibold mb-1">Telefone / WhatsApp</p>
-                <a href={WHATSAPP_LINK} target="_blank" rel="noreferrer" className="text-xl font-bold hover:underline">
-                  (48) 3050-5910
-                </a>
-              </div>
+      {/* Section header */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5 }}
+        className="text-center mb-16"
+      >
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-white/80 text-sm font-medium mb-5">
+          <Phone className="h-3.5 w-3.5" />
+          Entre em Contato
+        </div>
+        <h2 className="text-4xl md:text-5xl font-bold mb-4 leading-tight">
+          Estamos aqui <span className="text-[#7ecbe0]">para você</span>
+        </h2>
+        <p className="text-white/55 text-lg max-w-xl mx-auto">
+          Fale com nossa equipe e descubra como podemos cuidar da saúde e segurança da sua empresa.
+        </p>
+      </motion.div>
+
+      {/* Main grid */}
+      <div className="grid lg:grid-cols-5 gap-8 max-w-6xl mx-auto">
+
+        {/* Left: contact cards (2 cols) */}
+        <motion.div
+          initial={{ opacity: 0, x: -20 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="lg:col-span-2 flex flex-col gap-4"
+        >
+          {/* Phone card */}
+          <a
+            href={WHATSAPP_LINK}
+            target="_blank"
+            rel="noreferrer"
+            className="group flex items-center gap-4 bg-white/6 hover:bg-white/10 border border-white/10 hover:border-white/20 rounded-2xl p-5 transition-all"
+          >
+            <div className="w-12 h-12 rounded-xl bg-[#436D82]/40 flex items-center justify-center shrink-0 group-hover:bg-[#436D82]/60 transition-colors">
+              <Phone className="h-5 w-5 text-[#7ecbe0]" />
             </div>
-
-            <div className="flex items-start gap-4">
-              <div className="bg-white/10 p-3 rounded-full shrink-0">
-                <Mail className="h-5 w-5" />
-              </div>
-              <div>
-                <p className="text-xs opacity-60 uppercase tracking-widest font-semibold mb-1">E-mail</p>
-                <a href="mailto:adm@opussst.com" className="text-xl font-bold hover:underline">
-                  adm@opussst.com
-                </a>
-              </div>
+            <div>
+              <p className="text-[11px] font-bold tracking-widest uppercase text-white/40 mb-0.5">Telefone / WhatsApp</p>
+              <p className="text-lg font-bold text-white">(48) 3050-5910</p>
             </div>
+          </a>
 
-            <div className="flex items-start gap-4">
-              <div className="bg-white/10 p-3 rounded-full shrink-0">
-                <Building className="h-5 w-5" />
-              </div>
-              <div>
-                <p className="text-xs opacity-60 uppercase tracking-widest font-semibold mb-1">Endereço</p>
-                <p className="text-base leading-relaxed font-medium">
-                  Rodovia José Carlos Daux, 5025<br />
-                  Edifício Business Decor — Térreo<br />
-                  Saco Grande, Florianópolis - SC
+          {/* Email card */}
+          <a
+            href="mailto:adm@opussst.com"
+            className="group flex items-center gap-4 bg-white/6 hover:bg-white/10 border border-white/10 hover:border-white/20 rounded-2xl p-5 transition-all"
+          >
+            <div className="w-12 h-12 rounded-xl bg-[#436D82]/40 flex items-center justify-center shrink-0 group-hover:bg-[#436D82]/60 transition-colors">
+              <Mail className="h-5 w-5 text-[#7ecbe0]" />
+            </div>
+            <div>
+              <p className="text-[11px] font-bold tracking-widest uppercase text-white/40 mb-0.5">E-mail</p>
+              <p className="text-lg font-bold text-white">adm@opussst.com</p>
+            </div>
+          </a>
+
+          {/* Address card */}
+          <div className="flex items-start gap-4 bg-white/6 border border-white/10 rounded-2xl p-5">
+            <div className="w-12 h-12 rounded-xl bg-[#436D82]/40 flex items-center justify-center shrink-0 mt-0.5">
+              <Building className="h-5 w-5 text-[#7ecbe0]" />
+            </div>
+            <div>
+              <p className="text-[11px] font-bold tracking-widest uppercase text-white/40 mb-1">Endereço</p>
+              <p className="text-base font-semibold text-white leading-relaxed">
+                Rodovia José Carlos Daux, 5025<br />
+                Edifício Business Decor — Térreo<br />
+                Saco Grande, Florianópolis - SC
+              </p>
+              <div className="mt-3 space-y-1.5 border-t border-white/10 pt-3">
+                <p className="text-xs text-white/55 flex items-center gap-2">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-[#7ecbe0] shrink-0" />
+                  Estacionamento gratuito no local
                 </p>
-                <div className="mt-3 space-y-1.5">
-                  <p className="text-sm opacity-75 flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 shrink-0" /> Estacionamento gratuito no local
-                  </p>
-                  <p className="text-sm opacity-75 flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 shrink-0" /> Ponto de ônibus em frente ao edifício
-                  </p>
-                </div>
+                <p className="text-xs text-white/55 flex items-center gap-2">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-[#7ecbe0] shrink-0" />
+                  Ponto de ônibus em frente ao edifício
+                </p>
               </div>
             </div>
           </div>
 
-          <PulseButton
-            className="rounded-full bg-[#25D366] hover:bg-[#1db954] text-white h-14 px-8 text-base font-bold"
-            onClick={() => window.open(WHATSAPP_LINK, "_blank")}
-            glowVariant="green"
-          >
-            <FaWhatsapp className="mr-2 h-5 w-5" />
-            Fale pelo WhatsApp
-          </PulseButton>
-        </div>
+          {/* WhatsApp CTA */}
+          <div className="mt-2">
+            <PulseButton
+              className="w-full rounded-2xl bg-[#25D366] hover:bg-[#1db954] text-white h-14 text-base font-bold"
+              onClick={() => window.open(WHATSAPP_LINK, "_blank")}
+              glowVariant="green"
+            >
+              <FaWhatsapp className="mr-2.5 h-5 w-5" />
+              Fale pelo WhatsApp agora
+            </PulseButton>
+          </div>
+        </motion.div>
 
-        {/* Right: Google Maps */}
-        <div className="flex flex-col gap-3">
-          <div className="rounded-2xl overflow-hidden shadow-2xl border border-white/10 h-80 md:h-96">
+        {/* Right: Map (3 cols) */}
+        <motion.div
+          initial={{ opacity: 0, x: 20 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="lg:col-span-3 flex flex-col gap-3"
+        >
+          <div className="rounded-2xl overflow-hidden shadow-2xl border border-white/10 flex-1 min-h-[420px]">
             <iframe
               src={MAPS_EMBED}
               width="100%"
               height="100%"
-              style={{ border: 0 }}
+              style={{ border: 0, minHeight: "420px" }}
               allowFullScreen
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
@@ -629,12 +680,12 @@ const Contact = () => (
             href={MAPS_DIRECTIONS}
             target="_blank"
             rel="noreferrer"
-            className="flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm py-3 px-6 rounded-xl transition-colors"
+            className="flex items-center justify-center gap-2.5 bg-white/8 hover:bg-white/14 border border-white/15 hover:border-white/25 text-white font-semibold text-sm py-3.5 px-6 rounded-xl transition-all"
           >
-            <MapPin className="h-4 w-4" />
-            Como chegar — abrir no Google Maps
+            <MapPin className="h-4 w-4 text-[#7ecbe0]" />
+            Traçar rota — abrir no Google Maps
           </a>
-        </div>
+        </motion.div>
 
       </div>
     </div>
