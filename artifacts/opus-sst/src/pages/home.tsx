@@ -589,6 +589,72 @@ const Diferencial = () => (
   </section>
 );
 
+const CLINIC_PHOTOS = [
+  { src: "https://opussst.com/wp-content/uploads/2025/02/8.png",  label: "Sala de Espera",       span: "md:col-span-2 md:row-span-2" },
+  { src: "https://opussst.com/wp-content/uploads/2025/02/9.png",  label: "Sala de Coleta",       span: "" },
+  { src: "https://opussst.com/wp-content/uploads/2025/02/10.png", label: "Consultório Médico",   span: "" },
+  { src: "https://opussst.com/wp-content/uploads/2025/02/11.png", label: "Sala de Exames",       span: "" },
+];
+
+const Galeria = () => (
+  <section className="py-24 bg-slate-50 overflow-hidden">
+    <div className="container mx-auto px-4">
+
+      {/* Header */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5 }}
+        className="text-center mb-14"
+      >
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold tracking-widest uppercase mb-4">
+          <Building className="h-3.5 w-3.5" />
+          Nosso Espaço
+        </div>
+        <h2 className="text-4xl md:text-5xl font-bold text-slate-800 mb-3 leading-tight">
+          Conheça a nossa <span className="text-primary">clínica</span>
+        </h2>
+        <p className="text-slate-500 text-base max-w-md mx-auto">
+          Estrutura moderna e acolhedora para o melhor atendimento dos seus colaboradores.
+        </p>
+      </motion.div>
+
+      {/* Bento grid */}
+      <div className="grid grid-cols-1 md:grid-cols-3 md:grid-rows-2 gap-4 max-w-5xl mx-auto h-auto md:h-[520px]">
+        {CLINIC_PHOTOS.map((photo, i) => (
+          <motion.div
+            key={i}
+            initial={{ opacity: 0, scale: 0.97 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: i * 0.1 }}
+            className={`relative overflow-hidden rounded-2xl shadow-md group cursor-default ${photo.span} ${i === 0 ? "h-64 md:h-auto" : "h-56 md:h-auto"}`}
+          >
+            <img
+              src={photo.src}
+              alt={photo.label}
+              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            {/* Gradient overlay always */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+            {/* Hover tint */}
+            <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/20 transition-colors duration-300" />
+            {/* Label */}
+            <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-1 group-hover:translate-y-0 transition-transform duration-300">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold tracking-widest uppercase text-white/90 bg-white/15 backdrop-blur-sm border border-white/20 px-3 py-1.5 rounded-full">
+                <Building className="h-3 w-3" />
+                {photo.label}
+              </span>
+            </div>
+          </motion.div>
+        ))}
+      </div>
+
+    </div>
+  </section>
+);
+
 const MAPS_DIRECTIONS = "https://www.google.com/maps/dir/?api=1&destination=Rodovia+José+Carlos+Daux,+5025,+Saco+Grande,+Florianópolis,+SC,+Brasil";
 const MAPS_EMBED = "https://maps.google.com/maps?q=Rodovia+Jos%C3%A9+Carlos+Daux,+5025,+Saco+Grande,+Florian%C3%B3polis,+SC,+Brasil&output=embed&hl=pt-BR&z=15";
 
@@ -878,6 +944,7 @@ export default function Home() {
         <Credenciamento />
         <About />
         <Diferencial />
+        <Galeria />
         <Contact />
       </main>
       <Footer />
