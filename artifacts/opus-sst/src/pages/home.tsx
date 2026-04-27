@@ -1,4 +1,5 @@
-import { motion } from "framer-motion";
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { FaWhatsapp, FaInstagram } from "react-icons/fa";
 import {
   Activity,
@@ -17,6 +18,8 @@ import {
   HeartPulse,
   BadgeCheck,
   Handshake,
+  Menu,
+  X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BeamsBackground } from "@/components/BeamsBackground";
@@ -51,74 +54,160 @@ const PulseButton = ({
 
 const WHATSAPP_LINK = "http://wa.me/5545999562756?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es.%20Voc%C3%AA%20pode%20me%20ajudar?%20";
 
-const Navbar = () => (
-  <header className="sticky top-0 z-50 w-full border-b bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/60">
-    <div className="container mx-auto px-4 h-28 flex items-center justify-between">
-      <a href="#" className="flex items-center">
-        <img
-          src="https://opussst.com/wp-content/uploads/2025/02/logo-02-1024x576.png"
-          alt="Opus SST Logo"
-          className="h-20 w-auto object-contain"
-        />
-      </a>
-      <nav className="hidden lg:flex items-center gap-6">
-        <a href="#inicio" className="text-sm font-medium hover:text-primary transition-colors">Início</a>
-        <a href="#medicina" className="text-sm font-medium hover:text-primary transition-colors">Medicina Ocupacional</a>
-        <a href="#seguranca" className="text-sm font-medium hover:text-primary transition-colors">Segurança do Trabalho</a>
-        <a href="#sobre" className="text-sm font-medium hover:text-primary transition-colors">A Opus</a>
-        <a href="#galeria" className="text-sm font-medium hover:text-primary transition-colors">Nosso Espaço</a>
-        <a href="#diferencial" className="text-sm font-medium hover:text-primary transition-colors">Diferencial</a>
-        <a href="#contato" className="text-sm font-medium hover:text-primary transition-colors">Contato</a>
-      </nav>
-      <div className="hidden md:flex items-center gap-4">
-        <div className="text-xs text-secondary flex items-center gap-1">
-          <MapPin className="h-3 w-3" />
-          Florianópolis-SC
+const NAV_ITEMS = [
+  { label: "Início", href: "#inicio" },
+  { label: "Medicina Ocupacional", href: "#medicina" },
+  { label: "Segurança do Trabalho", href: "#seguranca" },
+  { label: "A Opus", href: "#sobre" },
+  { label: "Nosso Espaço", href: "#galeria" },
+  { label: "Diferencial", href: "#diferencial" },
+  { label: "Contato", href: "#contato" },
+];
+
+const Navbar = () => {
+  const [open, setOpen] = useState(false);
+
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    if (open) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  return (
+    <header className="sticky top-0 z-50 w-full border-b bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/60">
+      <div className="container mx-auto px-4 sm:px-6 h-20 md:h-24 lg:h-28 flex items-center justify-between">
+        {/* Logo - bigger on mobile too */}
+        <a href="#inicio" className="flex items-center shrink-0" onClick={() => setOpen(false)}>
+          <img
+            src="https://opussst.com/wp-content/uploads/2025/02/logo-02-1024x576.png"
+            alt="Opus SST Logo"
+            className="h-14 sm:h-16 md:h-18 lg:h-20 w-auto object-contain"
+          />
+        </a>
+
+        {/* Desktop nav */}
+        <nav className="hidden lg:flex items-center gap-6">
+          {NAV_ITEMS.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="text-sm font-medium hover:text-primary transition-colors"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        {/* Desktop CTA */}
+        <div className="hidden md:flex items-center gap-4">
+          <div className="text-xs text-secondary hidden xl:flex items-center gap-1">
+            <MapPin className="h-3 w-3" />
+            Florianópolis-SC
+          </div>
+          <Button
+            onClick={() => window.open(WHATSAPP_LINK, "_blank")}
+            className="rounded-full bg-primary hover:bg-primary/90 text-white"
+          >
+            <FaWhatsapp className="mr-2 h-4 w-4" />
+            Fale Conosco
+          </Button>
         </div>
-        <Button
-          onClick={() => window.open(WHATSAPP_LINK, "_blank")}
-          className="rounded-full bg-primary hover:bg-primary/90 text-white"
+
+        {/* Mobile hamburger */}
+        <button
+          type="button"
+          aria-label={open ? "Fechar menu" : "Abrir menu"}
+          aria-expanded={open}
+          onClick={() => setOpen((v) => !v)}
+          className="md:hidden inline-flex items-center justify-center h-11 w-11 rounded-xl text-primary hover:bg-primary/10 active:bg-primary/15 transition-colors"
         >
-          <FaWhatsapp className="mr-2 h-4 w-4" />
-          Fale Conosco
-        </Button>
+          {open ? <X className="h-6 w-6" /> : <Menu className="h-7 w-7" />}
+        </button>
       </div>
-    </div>
-  </header>
-);
+
+      {/* Mobile drawer */}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2 }}
+            className="md:hidden border-t bg-white shadow-lg max-h-[calc(100vh-5rem)] overflow-y-auto"
+          >
+            <nav className="container mx-auto px-4 py-4 flex flex-col">
+              {NAV_ITEMS.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className="text-base font-medium text-foreground hover:text-primary py-3.5 border-b border-slate-100 last:border-b-0 transition-colors"
+                >
+                  {item.label}
+                </a>
+              ))}
+              <div className="flex items-center gap-2 text-xs text-secondary mt-5 mb-3">
+                <MapPin className="h-3.5 w-3.5" />
+                Florianópolis-SC
+              </div>
+              <Button
+                onClick={() => {
+                  window.open(WHATSAPP_LINK, "_blank");
+                  setOpen(false);
+                }}
+                className="rounded-full bg-[#25D366] hover:bg-[#1db954] text-white w-full h-12 text-base font-bold"
+              >
+                <FaWhatsapp className="mr-2 h-5 w-5" />
+                Fale Conosco
+              </Button>
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
+  );
+};
 
 const Hero = () => (
   <BeamsBackground
     intensity="strong"
-    className="pt-20 pb-32 lg:pt-32 lg:pb-48"
+    className="pt-8 pb-12 sm:pt-12 sm:pb-16 lg:pt-32 lg:pb-48"
   >
     <section id="inicio">
-      <div className="container mx-auto px-4">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+      <div className="container mx-auto px-5 sm:px-6">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
+            className="text-center lg:text-left flex flex-col items-center lg:items-start"
           >
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-white/90 border border-white/20 text-sm font-medium mb-6">
-              <MapPin className="h-4 w-4" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-white/90 border border-white/20 text-xs sm:text-sm font-medium mb-4 sm:mb-6">
+              <MapPin className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
               Florianópolis-SC
             </div>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6 text-white">
+            <h1 className="text-[28px] leading-[1.15] sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-6 text-white max-w-[20ch] lg:max-w-none">
               Medicina e Segurança do Trabalho com{" "}
               <span className="text-[#7ecbe0]">Qualidade e Agilidade</span>
             </h1>
-            <p className="text-lg text-white/70 mb-8 leading-relaxed max-w-xl">
+            <p className="text-sm sm:text-base lg:text-lg text-white/70 mb-6 sm:mb-8 leading-relaxed max-w-[42ch] lg:max-w-xl">
               A Opus SST é a sua parceira estratégica para garantir a segurança e a saúde ocupacional da sua empresa. Contamos com uma equipe especializada e serviços completos para que sua empresa esteja sempre em conformidade com a legislação trabalhista.
             </p>
-            <div className="flex flex-wrap gap-4">
+            <div className="w-full flex justify-center lg:justify-start">
               <PulseButton
-                className="rounded-full bg-[#25D366] hover:bg-[#1db954] text-white text-base h-16 px-10 text-lg font-bold shadow-xl shadow-[#25D366]/40"
+                className="rounded-full bg-[#25D366] hover:bg-[#1db954] text-white h-14 sm:h-16 px-6 sm:px-10 text-sm sm:text-lg font-bold shadow-xl shadow-[#25D366]/40 w-full sm:w-auto max-w-[360px]"
                 onClick={() => window.open(WHATSAPP_LINK, "_blank")}
                 glowVariant="green"
               >
-                <FaWhatsapp className="mr-3 h-6 w-6" />
-                Fale com um de nossos especialistas
+                <FaWhatsapp className="mr-2 sm:mr-3 h-5 w-5 sm:h-6 sm:w-6" />
+                <span className="sm:hidden">Falar com especialista</span>
+                <span className="hidden sm:inline">Fale com um de nossos especialistas</span>
               </PulseButton>
             </div>
 
@@ -127,7 +216,7 @@ const Hero = () => (
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.5 }}
-              className="mt-5 inline-flex items-center gap-3"
+              className="mt-5 inline-flex items-center gap-2 sm:gap-3 flex-wrap justify-center lg:justify-start"
             >
               {/* Google G */}
               <svg viewBox="0 0 48 48" className="h-5 w-5 shrink-0">
@@ -149,14 +238,16 @@ const Hero = () => (
               {/* Score + label */}
               <span className="text-white font-semibold text-sm">4,9</span>
               <span className="text-white/40 text-sm">·</span>
-              <span className="text-white/60 text-sm">Avaliação dos pacientes</span>
+              <span className="text-white/60 text-xs sm:text-sm">Avaliação dos pacientes</span>
             </motion.div>
           </motion.div>
+
+          {/* Hero image - hidden on mobile to keep CTA above the fold */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="relative"
+            className="relative hidden lg:block"
           >
             <div className="absolute inset-0 bg-gradient-to-tr from-[#436D82]/40 to-transparent rounded-3xl transform rotate-3" />
             <div className="relative z-10 w-full max-w-lg mx-auto">
