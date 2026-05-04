@@ -57,7 +57,7 @@ const PulseButton = ({
   );
 };
 
-const WHATSAPP_LINK = "http://wa.me/5545999562756?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es.%20Voc%C3%AA%20pode%20me%20ajudar?%20";
+const WHATSAPP_LINK = "https://wa.me/554830505910?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es.%20Voc%C3%AA%20pode%20me%20ajudar?%20";
 
 const NAV_ITEMS = [
   { label: "Início", href: "#inicio" },
