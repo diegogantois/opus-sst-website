@@ -280,162 +280,198 @@ const Hero = () => (
   </BeamsBackground>
 );
 
-const Services = () => (
-  <section id="servicos" className="py-28 bg-gradient-to-b from-slate-50 via-white to-slate-50/60">
-    <div className="container mx-auto px-4">
+type ServicePillar = {
+  id: string;
+  image: string;
+  imagePosition: string;
+  iconBadge: typeof Stethoscope;
+  badgeLabel: string;
+  eyebrow: string;
+  title: string;
+  description: string;
+  itemsLabel: string;
+  items: string[];
+  ctaLabel: string;
+  accentBar: string;
+  imageOverlay: string;
+};
 
-      {/* Header */}
+const SERVICE_PILLARS: ServicePillar[] = [
+  {
+    id: "medicina",
+    image: "https://opussst.com/wp-content/uploads/2025/02/freepik__expand__31439-768x1024.png",
+    imagePosition: "object-center",
+    iconBadge: Stethoscope,
+    badgeLabel: "Medicina Ocupacional",
+    eyebrow: "Medicina do Trabalho",
+    title: "Cuidando da saúde de quem faz sua empresa funcionar",
+    description:
+      "Realizamos todos os exames e emitimos os documentos necessários para manter sua empresa em plena conformidade com a legislação trabalhista — com agilidade e qualidade.",
+    itemsLabel: "Exames e documentos",
+    items: [
+      "Atestado de Saúde Ocupacional (ASO)",
+      "Acuidade Visual",
+      "Audiometria",
+      "Avaliação Psicossocial",
+      "Eletrocardiograma",
+      "Eletroencefalograma",
+      "Espirometria",
+      "Exames Laboratoriais",
+      "AMA",
+      "Exame Toxicológico (C, D e E)",
+    ],
+    ctaLabel: "Agendar Exame",
+    accentBar: "from-[#436D82] via-[#5a8aa0] to-[#7ecbe0]",
+    imageOverlay: "from-[#0b1f2a]/90 via-[#0b1f2a]/35 to-transparent",
+  },
+  {
+    id: "seguranca",
+    image: "https://opussst.com/wp-content/uploads/2025/02/freepik__expand__59427-768x1024.png",
+    imagePosition: "object-top",
+    iconBadge: Shield,
+    badgeLabel: "Segurança do Trabalho",
+    eyebrow: "Segurança & Conformidade",
+    title: "Prevenção de riscos e conformidade legal para o seu negócio",
+    description:
+      "Desenvolvemos todos os programas e laudos exigidos pelas normas regulamentadoras, protegendo seus colaboradores e evitando passivos trabalhistas.",
+    itemsLabel: "Programas e laudos",
+    items: [
+      "PCMSO",
+      "PGR",
+      "LTCAT",
+      "Insalubridade e Periculosidade",
+      "PPRA",
+      "AET",
+      "Treinamentos NRs",
+      "e-Social",
+    ],
+    ctaLabel: "Solicitar Proposta",
+    accentBar: "from-[#7ecbe0] via-[#5a8aa0] to-[#436D82]",
+    imageOverlay: "from-[#0b1f2a]/90 via-[#12303f]/40 to-transparent",
+  },
+];
+
+const Services = () => (
+  <section id="servicos" className="py-20 sm:py-28 bg-gradient-to-b from-slate-50 via-white to-slate-50/60 relative overflow-hidden">
+    {/* Soft ambient glow to bridge from Diferenciais above */}
+    <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-primary/[0.04] rounded-full blur-3xl pointer-events-none" />
+    <div className="absolute bottom-0 right-0 w-[480px] h-[480px] bg-[#7ecbe0]/[0.06] rounded-full blur-3xl pointer-events-none" />
+
+    <div className="container mx-auto px-5 sm:px-6 relative z-10">
+
+      {/* Header — matches the visual rhythm of Diferenciais */}
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
-        className="text-center mb-24"
+        className="text-center mb-14 sm:mb-20"
       >
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/8 text-primary border border-primary/15 text-sm font-semibold mb-5">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold tracking-widest uppercase mb-5">
           <Stethoscope className="h-3.5 w-3.5" />
           O que oferecemos
         </div>
-        <h2 className="text-4xl md:text-5xl font-bold mb-4 tracking-tight">Nossos Serviços</h2>
-        <p className="text-muted-foreground text-lg max-w-xl mx-auto leading-relaxed">
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 tracking-tight text-slate-800 leading-tight">
+          Nossos <span className="text-primary">Serviços</span>
+        </h2>
+        <p className="text-slate-500 text-base sm:text-lg max-w-xl mx-auto leading-relaxed">
           Soluções completas para manter sua empresa em conformidade e seus colaboradores protegidos.
         </p>
       </motion.div>
 
-      {/* Medicina Ocupacional — image left */}
-      <motion.div
-        id="medicina"
-        initial={{ opacity: 0, y: 40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-        className="flex flex-col lg:flex-row items-center gap-16 mb-28"
-      >
-        {/* Image */}
-        <div className="lg:w-[48%] relative">
-          <div className="absolute -inset-3 rounded-[2.5rem] bg-primary/6 -z-10 rotate-1" />
-          <img
-            src="https://opussst.com/wp-content/uploads/2025/02/freepik__expand__31439-768x1024.png"
-            alt="Medicina Ocupacional"
-            className="w-full rounded-3xl shadow-2xl object-cover aspect-[4/3]"
-          />
-          {/* Floating badge */}
-          <div className="absolute -bottom-5 left-6 bg-white rounded-2xl px-4 py-3 flex items-center gap-3 shadow-xl border border-slate-100">
-            <div className="bg-primary text-white p-2.5 rounded-xl shrink-0">
-              <Stethoscope className="h-5 w-5" />
-            </div>
-            <div>
-              <p className="text-[11px] text-muted-foreground font-medium uppercase tracking-wider">Serviço</p>
-              <p className="font-bold text-sm text-foreground">Medicina Ocupacional</p>
-            </div>
-          </div>
-        </div>
+      {/* Two-pillar parallel layout */}
+      <div className="grid lg:grid-cols-2 gap-6 lg:gap-8 max-w-6xl mx-auto">
+        {SERVICE_PILLARS.map((pillar, idx) => {
+          const Icon = pillar.iconBadge;
+          return (
+            <motion.article
+              key={pillar.id}
+              id={pillar.id}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.55, delay: idx * 0.12 }}
+              className="group relative flex flex-col bg-white rounded-3xl border border-slate-200/70 overflow-hidden shadow-sm hover:shadow-2xl hover:border-primary/20 transition-all duration-300 scroll-mt-28"
+            >
+              {/* Top accent bar */}
+              <div className={`h-1 w-full bg-gradient-to-r ${pillar.accentBar}`} />
 
-        {/* Content */}
-        <div className="lg:w-[52%] pt-6 lg:pt-0">
-          <span className="text-xs font-bold tracking-widest text-primary uppercase mb-3 block">
-            Medicina do Trabalho
-          </span>
-          <h3 className="text-3xl md:text-4xl font-bold mb-5 leading-tight">
-            Cuidando da saúde de quem faz sua empresa funcionar
-          </h3>
-          <p className="text-muted-foreground mb-8 leading-relaxed text-base">
-            Realizamos todos os exames e emitimos os documentos necessários para manter sua empresa em plena conformidade com a legislação trabalhista — com agilidade e qualidade.
-          </p>
-          {/* Service tags */}
-          <div className="flex flex-wrap gap-2 mb-10">
-            {[
-              "Atestado de Saúde Ocupacional (ASO)", "Acuidade Visual", "Audiometria", "Avaliação Psicossocial",
-              "Eletrocardiograma", "Eletroencefalograma", "Espirometria",
-              "Exames Laboratoriais", "AMA", "Exame Toxicológico (C, D e E)",
-            ].map((tag) => (
-              <span
-                key={tag}
-                className="bg-primary/6 text-primary text-xs font-semibold px-3 py-1.5 rounded-full border border-primary/12"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-          <PulseButton
-            className="rounded-full h-13 px-8 bg-primary hover:bg-primary/90 text-white font-semibold text-base py-3.5"
-            onClick={() => window.open(WHATSAPP_LINK, "_blank")}
-            glowVariant="primary"
-          >
-            <FaWhatsapp className="mr-2.5 h-5 w-5" />
-            Agendar Exame
-          </PulseButton>
-        </div>
-      </motion.div>
+              {/* Image header with overlay */}
+              <div className="relative h-56 sm:h-64 overflow-hidden">
+                <img
+                  src={pillar.image}
+                  alt={pillar.badgeLabel}
+                  className={`w-full h-full object-cover ${pillar.imagePosition} transition-transform duration-700 group-hover:scale-[1.04]`}
+                />
+                <div className={`absolute inset-0 bg-gradient-to-t ${pillar.imageOverlay}`} />
 
-      {/* Divider */}
-      <div className="w-full h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent mb-28" />
+                {/* Eyebrow chip — top */}
+                <span className="absolute top-5 left-5 inline-flex items-center text-[10px] font-bold tracking-[0.2em] text-white uppercase backdrop-blur-md bg-white/15 border border-white/25 rounded-full px-3 py-1.5">
+                  {pillar.eyebrow}
+                </span>
 
-      {/* Segurança do Trabalho — image right */}
-      <motion.div
-        id="seguranca"
-        initial={{ opacity: 0, y: 40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-        className="flex flex-col lg:flex-row-reverse items-center gap-16"
-      >
-        {/* Image */}
-        <div className="lg:w-[48%] relative">
-          <div className="absolute -inset-3 rounded-[2.5rem] bg-[#7ecbe0]/10 -z-10 -rotate-1" />
-          <img
-            src="https://opussst.com/wp-content/uploads/2025/02/freepik__expand__59427-768x1024.png"
-            alt="Segurança do Trabalho"
-            className="w-full rounded-3xl shadow-2xl object-cover object-top aspect-[4/3]"
-          />
-          {/* Floating badge */}
-          <div className="absolute -bottom-5 right-6 bg-white rounded-2xl px-4 py-3 flex items-center gap-3 shadow-xl border border-slate-100">
-            <div className="bg-primary text-white p-2.5 rounded-xl shrink-0">
-              <Shield className="h-5 w-5" />
-            </div>
-            <div>
-              <p className="text-[11px] text-muted-foreground font-medium uppercase tracking-wider">Serviço</p>
-              <p className="font-bold text-sm text-foreground">Segurança do Trabalho</p>
-            </div>
-          </div>
-        </div>
+                {/* Title block — bottom */}
+                <div className="absolute bottom-5 left-5 right-5 flex items-center gap-3">
+                  <div className="bg-white/95 text-primary p-3 rounded-2xl shrink-0 shadow-xl backdrop-blur-sm">
+                    <Icon className="h-6 w-6" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-[10px] font-bold tracking-widest text-white/70 uppercase mb-0.5">
+                      Serviço
+                    </p>
+                    <p className="text-lg sm:text-xl font-bold text-white leading-tight drop-shadow-md">
+                      {pillar.badgeLabel}
+                    </p>
+                  </div>
+                </div>
+              </div>
 
-        {/* Content */}
-        <div className="lg:w-[52%] pt-6 lg:pt-0">
-          <span className="text-xs font-bold tracking-widest text-primary uppercase mb-3 block">
-            Segurança &amp; Conformidade
-          </span>
-          <h3 className="text-3xl md:text-4xl font-bold mb-5 leading-tight">
-            Prevenção de riscos e conformidade legal para o seu negócio
-          </h3>
-          <p className="text-muted-foreground mb-8 leading-relaxed text-base">
-            Desenvolvemos todos os programas e laudos exigidos pelas normas regulamentadoras, protegendo seus colaboradores e evitando passivos trabalhistas.
-          </p>
-          {/* Service tags */}
-          <div className="flex flex-wrap gap-2 mb-10">
-            {[
-              "PCMSO", "PGR", "LTCAT", "Insalubridade e Periculosidade",
-              "PPRA", "AET", "Treinamentos NRs", "e-Social",
-            ].map((tag) => (
-              <span
-                key={tag}
-                className="bg-primary/6 text-primary text-xs font-semibold px-3 py-1.5 rounded-full border border-primary/12"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-          <PulseButton
-            className="rounded-full h-13 px-8 bg-primary hover:bg-primary/90 text-white font-semibold text-base py-3.5"
-            onClick={() => window.open(WHATSAPP_LINK, "_blank")}
-            glowVariant="primary"
-          >
-            <FaWhatsapp className="mr-2.5 h-5 w-5" />
-            Solicitar Proposta
-          </PulseButton>
-        </div>
-      </motion.div>
+              {/* Body */}
+              <div className="flex-1 flex flex-col p-6 sm:p-8">
+                <h3 className="text-xl sm:text-2xl font-bold text-slate-800 mb-3 leading-snug">
+                  {pillar.title}
+                </h3>
+                <p className="text-slate-500 text-sm sm:text-[15px] mb-7 leading-relaxed">
+                  {pillar.description}
+                </p>
 
+                {/* Items list */}
+                <div className="mb-7 sm:mb-8">
+                  <div className="flex items-center gap-3 mb-4">
+                    <p className="text-[10px] font-bold tracking-[0.2em] text-primary uppercase shrink-0">
+                      {pillar.itemsLabel}
+                    </p>
+                    <div className="flex-1 h-px bg-gradient-to-r from-primary/20 to-transparent" />
+                  </div>
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-2.5">
+                    {pillar.items.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-2 text-sm text-slate-700 leading-snug"
+                      >
+                        <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* CTA pinned to bottom */}
+                <div className="mt-auto pt-2">
+                  <PulseButton
+                    className="w-full sm:w-auto rounded-full h-13 px-8 bg-primary hover:bg-primary/90 text-white font-semibold text-base py-3.5"
+                    onClick={() => window.open(WHATSAPP_LINK, "_blank")}
+                    glowVariant="primary"
+                  >
+                    <FaWhatsapp className="mr-2.5 h-5 w-5" />
+                    {pillar.ctaLabel}
+                  </PulseButton>
+                </div>
+              </div>
+            </motion.article>
+          );
+        })}
+      </div>
     </div>
   </section>
 );
