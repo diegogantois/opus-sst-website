@@ -345,7 +345,7 @@ const Services = () => (
           {/* Service tags */}
           <div className="flex flex-wrap gap-2 mb-10">
             {[
-              "ASO", "Acuidade Visual", "Audiometria", "Avaliação Psicossocial",
+              "Atestado de Saúde Ocupacional (ASO)", "Acuidade Visual", "Audiometria", "Avaliação Psicossocial",
               "Eletrocardiograma", "Eletroencefalograma", "Espirometria",
               "Exames Laboratoriais", "AMA", "Exame Toxicológico (C, D e E)",
             ].map((tag) => (
