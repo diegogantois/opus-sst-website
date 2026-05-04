@@ -20,6 +20,11 @@ import {
   Handshake,
   Menu,
   X,
+  Clock,
+  Car,
+  Bus,
+  ShieldCheck,
+  Sparkles,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BeamsBackground } from "@/components/BeamsBackground";
@@ -641,41 +646,161 @@ const About = () => (
   </section>
 );
 
+const DIFERENCIAIS = [
+  {
+    icon: Clock,
+    title: "Atendimento por ordem de chegada",
+    description: "Manhã e tarde, sem agendamento prévio para exames de rotina.",
+    accent: "from-[#436D82] to-[#7ecbe0]",
+  },
+  {
+    icon: Stethoscope,
+    title: "Exames complementares na clínica",
+    description: "Realizamos todos os exames complementares no local (exceto raio-X).",
+    accent: "from-[#1d6b47] to-[#25D366]",
+  },
+  {
+    icon: Car,
+    title: "Estacionamento amplo e gratuito",
+    description: "Conforto e praticidade para você e seus colaboradores.",
+    accent: "from-[#5a3a8a] to-[#9b6eca]",
+  },
+  {
+    icon: Bus,
+    title: "Ponto de ônibus em frente",
+    description: "Acesso fácil por transporte público, em frente ao Edifício.",
+    accent: "from-[#b85c00] to-[#ffa940]",
+  },
+];
+
 const Diferencial = () => (
-  <section id="diferencial" className="py-24 bg-white">
-    <div className="container mx-auto px-4">
-      <div className="text-center mb-16">
-        <h2 className="text-3xl md:text-4xl font-bold mb-4">Nosso Diferencial</h2>
-        <div className="w-24 h-1 bg-primary mx-auto rounded-full" />
-      </div>
+  <section id="diferencial" className="py-20 sm:py-28 bg-gradient-to-b from-white via-slate-50/60 to-white relative overflow-hidden">
+    {/* Subtle dot grid */}
+    <div
+      className="absolute inset-0 opacity-[0.04] pointer-events-none"
+      style={{
+        backgroundImage: "radial-gradient(circle at 1.5px 1.5px, #436D82 1.5px, transparent 0)",
+        backgroundSize: "32px 32px",
+      }}
+    />
+    {/* Glow blobs */}
+    <div className="absolute top-20 -left-24 w-72 h-72 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
+    <div className="absolute bottom-0 right-0 w-96 h-96 bg-[#7ecbe0]/8 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-        <div className="p-8 rounded-3xl bg-muted/50 border text-center hover:shadow-md transition-shadow">
-          <div className="w-16 h-16 bg-primary/10 text-primary rounded-2xl flex items-center justify-center mx-auto mb-6">
-            <Award className="h-8 w-8" />
-          </div>
-          <p className="text-muted-foreground font-medium">
-            Entendemos as necessidades dos tomadores de decisão e entregamos serviços com agilidade, qualidade e preço competitivo.
-          </p>
+    <div className="container mx-auto px-5 sm:px-6 relative z-10">
+      {/* Header */}
+      <motion.div
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5 }}
+        className="text-center mb-14 sm:mb-20"
+      >
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold tracking-widest uppercase mb-5">
+          <Sparkles className="h-3.5 w-3.5" />
+          Por que escolher a Opus
         </div>
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 tracking-tight text-slate-800 leading-tight">
+          Nossos <span className="text-primary">Diferenciais</span>
+        </h2>
+        <p className="text-slate-500 text-base sm:text-lg max-w-xl mx-auto leading-relaxed">
+          Praticidade, agilidade e estrutura completa — pensados para a rotina das empresas.
+        </p>
+      </motion.div>
 
-        <div className="p-8 rounded-3xl bg-muted/50 border text-center hover:shadow-md transition-shadow">
-          <div className="w-16 h-16 bg-primary/10 text-primary rounded-2xl flex items-center justify-center mx-auto mb-6">
-            <Activity className="h-8 w-8" />
-          </div>
-          <p className="text-muted-foreground font-medium">
-            Realizamos todos os exames complementares na clínica, exceto raio-X.
-          </p>
-        </div>
+      {/* Bento grid: featured large card + 4 supporting cards */}
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 sm:gap-5 max-w-6xl mx-auto">
 
-        <div className="p-8 rounded-3xl bg-muted/50 border text-center hover:shadow-md transition-shadow">
-          <div className="w-16 h-16 bg-primary/10 text-primary rounded-2xl flex items-center justify-center mx-auto mb-6">
-            <MapPin className="h-8 w-8" />
+        {/* FEATURED — NR exams in <24h */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.55 }}
+          className="lg:col-span-2 lg:row-span-2 relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0b1f2a] via-[#12303f] to-[#0b1f2a] text-white p-7 sm:p-10 shadow-xl border border-white/5 group"
+        >
+          {/* Decorative background */}
+          <div
+            className="absolute inset-0 opacity-[0.06] pointer-events-none"
+            style={{
+              backgroundImage: "radial-gradient(circle at 1.5px 1.5px, white 1.5px, transparent 0)",
+              backgroundSize: "28px 28px",
+            }}
+          />
+          <div className="absolute -top-16 -right-16 w-64 h-64 bg-[#7ecbe0]/15 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute -bottom-12 -left-12 w-56 h-56 bg-[#25D366]/10 rounded-full blur-3xl pointer-events-none" />
+
+          <div className="relative z-10 flex flex-col h-full min-h-[280px] sm:min-h-[420px]">
+            {/* Top: badge + icon */}
+            <div className="flex items-start justify-between mb-6">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#25D366]/15 border border-[#25D366]/30 text-[#5dd98e] text-[11px] font-bold tracking-widest uppercase">
+                <Zap className="h-3 w-3" />
+                Liberado em &lt; 24h
+              </div>
+              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#436D82] to-[#7ecbe0] flex items-center justify-center text-white shadow-lg shadow-[#436D82]/30">
+                <ShieldCheck className="h-7 w-7" />
+              </div>
+            </div>
+
+            {/* Middle: copy */}
+            <div className="mt-auto">
+              <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold leading-tight mb-4">
+                Exames de NR liberados em <span className="text-[#7ecbe0]">menos de 24h</span>
+              </h3>
+              <p className="text-white/70 text-sm sm:text-base leading-relaxed mb-6 max-w-md">
+                Trabalho em altura, eletricidade e espaço confinado — agilidade que mantém sua operação rodando.
+              </p>
+
+              {/* NR chips */}
+              <div className="flex flex-wrap gap-2">
+                {[
+                  { code: "NR-35", label: "Trabalho em altura" },
+                  { code: "NR-10", label: "Eletricidade" },
+                  { code: "NR-33", label: "Espaço confinado" },
+                ].map((nr) => (
+                  <div
+                    key={nr.code}
+                    className="inline-flex items-center gap-2 bg-white/8 border border-white/15 backdrop-blur-sm rounded-xl px-3 py-2"
+                  >
+                    <span className="text-[#7ecbe0] text-xs font-bold tracking-wide">{nr.code}</span>
+                    <span className="text-white/55 text-xs hidden sm:inline">·</span>
+                    <span className="text-white/70 text-xs hidden sm:inline">{nr.label}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
-          <p className="text-muted-foreground font-medium">
-            Localização estratégica, com estacionamento amplo e gratuito, além de um ponto de ônibus em frente, garantindo praticidade para os colaboradores.
-          </p>
-        </div>
+        </motion.div>
+
+        {/* 4 supporting cards */}
+        {DIFERENCIAIS.map((item, i) => {
+          const Icon = item.icon;
+          return (
+            <motion.div
+              key={item.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.45, delay: 0.1 + i * 0.08 }}
+              whileHover={{ y: -4, transition: { duration: 0.2 } }}
+              className="lg:col-span-1 relative bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-7 shadow-sm hover:shadow-xl hover:border-primary/20 transition-all group overflow-hidden"
+            >
+              {/* Top accent line on hover */}
+              <div className={`absolute top-0 left-6 right-6 h-0.5 rounded-full bg-gradient-to-r ${item.accent} opacity-0 group-hover:opacity-100 transition-opacity`} />
+
+              <div className={`w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br ${item.accent} flex items-center justify-center text-white mb-5 shadow-md group-hover:scale-110 transition-transform`}>
+                <Icon className="h-6 w-6 sm:h-7 sm:w-7" />
+              </div>
+              <h3 className="text-base sm:text-lg font-bold text-slate-800 mb-2 leading-snug">
+                {item.title}
+              </h3>
+              <p className="text-slate-500 text-sm leading-relaxed">
+                {item.description}
+              </p>
+            </motion.div>
+          );
+        })}
+
       </div>
     </div>
   </section>
@@ -1024,10 +1149,10 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
+        <Diferencial />
         <Services />
         <Credenciamento />
         <About />
-        <Diferencial />
         <Galeria />
         <Contact />
       </main>
