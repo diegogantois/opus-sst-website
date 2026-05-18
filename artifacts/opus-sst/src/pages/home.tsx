@@ -552,7 +552,7 @@ const DIFERENCIAIS = [
   {
     icon: Clock,
     title: "Atendimento por ordem de chegada",
-    description: "Manhã e tarde, sem agendamento prévio para exames de rotina.",
+    description: "Manhã e tarde, sem agendamento prévio.",
     accent: "from-[#436D82] to-[#7ecbe0]",
   },
   {
