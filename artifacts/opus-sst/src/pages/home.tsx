@@ -497,7 +497,7 @@ const Credenciamento = () => (
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/15 border border-white/25 text-white/80 text-xs font-bold tracking-widest uppercase mb-5">
             <Building className="h-3 w-3" />
-            Credenciamento Empresarial
+            Credenciamento Clínica Ocupacional
           </div>
           <h2 className="text-3xl md:text-4xl font-bold mb-4 leading-tight">
             Proteja sua equipe.<br />
