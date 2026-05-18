@@ -325,8 +325,8 @@ const SERVICE_PILLARS: ServicePillar[] = [
   },
   {
     id: "seguranca",
-    image: "https://opussst.com/wp-content/uploads/2025/02/freepik__expand__59427-768x1024.png",
-    imagePosition: "object-top",
+    image: "/seguranca-trabalho.jpeg",
+    imagePosition: "object-center",
     iconBadge: Shield,
     badgeLabel: "Segurança do Trabalho",
     eyebrow: "Segurança & Conformidade",
