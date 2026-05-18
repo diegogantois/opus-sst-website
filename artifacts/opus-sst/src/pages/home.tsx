@@ -834,7 +834,7 @@ const Contact = () => (
 
           {/* Email card */}
           <a
-            href="mailto:adm@opussst.com"
+            href="mailto:comercial@opussst.com"
             className="group flex items-center gap-4 bg-white/6 hover:bg-white/10 border border-white/10 hover:border-white/20 rounded-2xl p-5 transition-all"
           >
             <div className="w-12 h-12 rounded-xl bg-[#436D82]/40 flex items-center justify-center shrink-0 group-hover:bg-[#436D82]/60 transition-colors">
@@ -842,7 +842,7 @@ const Contact = () => (
             </div>
             <div>
               <p className="text-[11px] font-bold tracking-widest uppercase text-white/40 mb-0.5">E-mail</p>
-              <p className="text-lg font-bold text-white">adm@opussst.com</p>
+              <p className="text-lg font-bold text-white">comercial@opussst.com</p>
             </div>
           </a>
 
@@ -996,11 +996,11 @@ const Footer = () => (
               </div>
               <span className="text-sm font-medium text-slate-600 group-hover:text-primary transition-colors">(48) 3050-5910</span>
             </a>
-            <a href="mailto:adm@opussst.com" className="flex items-center gap-3 group">
+            <a href="mailto:comercial@opussst.com" className="flex items-center gap-3 group">
               <div className="w-8 h-8 rounded-full bg-primary/10 group-hover:bg-primary/20 flex items-center justify-center shrink-0 transition-colors">
                 <Mail className="h-3.5 w-3.5 text-primary" />
               </div>
-              <span className="text-sm font-medium text-slate-600 group-hover:text-primary transition-colors">adm@opussst.com</span>
+              <span className="text-sm font-medium text-slate-600 group-hover:text-primary transition-colors">comercial@opussst.com</span>
             </a>
             <div className="flex items-start gap-3">
               <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mt-0.5">
