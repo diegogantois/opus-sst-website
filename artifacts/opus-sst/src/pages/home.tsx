@@ -91,7 +91,7 @@ const Navbar = () => {
           <img
             src="https://opussst.com/wp-content/uploads/2025/02/logo-02-1024x576.png"
             alt="Opus SST Logo"
-            className="h-14 sm:h-16 md:h-18 lg:h-20 w-auto object-contain"
+            className="h-16 sm:h-20 md:h-24 lg:h-28 w-auto object-contain"
           />
         </a>
 
