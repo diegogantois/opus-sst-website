@@ -647,7 +647,7 @@ const Diferencial = () => (
             {/* Middle: copy */}
             <div className="mt-auto">
               <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold leading-tight mb-4">
-                Exames de NR liberados em <span className="text-[#7ecbe0]">menos de 24h</span>
+                Exames para <span className="text-[#7ecbe0]">CONSTRUÇÃO CIVIL</span> liberados em menos de 24h
               </h3>
               <p className="text-white/70 text-sm sm:text-base leading-relaxed mb-6 max-w-md">
                 Trabalho em altura, eletricidade e espaço confinado — agilidade que mantém sua operação rodando.
