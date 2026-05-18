@@ -2,22 +2,14 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaWhatsapp, FaInstagram } from "react-icons/fa";
 import {
-  Activity,
-  Award,
   CheckCircle2,
   MapPin,
   Phone,
   Shield,
   Stethoscope,
-  Users,
   Building,
   Mail,
   Zap,
-  Star,
-  TrendingUp,
-  HeartPulse,
-  BadgeCheck,
-  Handshake,
   Menu,
   X,
   Clock,
@@ -91,6 +83,10 @@ const Navbar = () => {
           <img
             src="https://opussst.com/wp-content/uploads/2025/02/logo-02-1024x576.png"
             alt="Opus SST Logo"
+            width="204"
+            height="115"
+            fetchPriority="high"
+            decoding="sync"
             className="h-16 sm:h-20 md:h-24 lg:h-28 w-auto object-contain"
           />
         </a>
@@ -258,6 +254,10 @@ const Hero = () => (
               <img
                 src="https://opussst.com/wp-content/uploads/2025/02/1-1024x1024.png"
                 alt="Profissionais de Saúde"
+                width="512"
+                height="512"
+                fetchPriority="high"
+                decoding="async"
                 className="w-full rounded-3xl shadow-2xl object-cover ring-1 ring-white/10"
               />
               <div className="absolute inset-0 rounded-3xl bg-gradient-to-t from-[#0b1f2a]/80 via-[#436D82]/10 to-transparent" />
@@ -265,6 +265,9 @@ const Hero = () => (
                 <img
                   src="https://opussst.com/wp-content/uploads/2025/02/logo-02-1024x576.png"
                   alt="Opus SST"
+                  width="204"
+                  height="115"
+                  decoding="async"
                   className="h-16 w-auto object-contain drop-shadow-xl brightness-0 invert"
                 />
                 <p className="text-white text-xs tracking-widest font-semibold mt-1 drop-shadow-lg opacity-90">
@@ -400,6 +403,8 @@ const Services = () => (
                 <img
                   src={pillar.image}
                   alt={pillar.badgeLabel}
+                  loading="lazy"
+                  decoding="async"
                   className={`w-full h-full object-cover ${pillar.imagePosition} transition-transform duration-700 group-hover:scale-[1.04]`}
                 />
                 <div className={`absolute inset-0 bg-gradient-to-t ${pillar.imageOverlay}`} />
@@ -884,6 +889,10 @@ const Footer = () => (
           <img
             src="https://opussst.com/wp-content/uploads/2025/02/logo-02-1024x576.png"
             alt="Opus SST Logo"
+            width="204"
+            height="115"
+            loading="lazy"
+            decoding="async"
             className="h-24 w-auto object-contain object-left"
           />
           <p className="text-sm text-slate-400 leading-relaxed max-w-xs">
