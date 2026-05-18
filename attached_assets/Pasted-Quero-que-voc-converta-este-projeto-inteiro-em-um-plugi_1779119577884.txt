@@ -1,0 +1,66 @@
+Quero que você converta este projeto inteiro em um plugin WordPress instalável por ZIP, sem depender de acesso à hospedagem, porque eu só tenho acesso ao painel do WordPress em Plugins > Adicionar novo > Enviar plugin.
+
+Contexto:
+- Este projeto foi criado no Replit e exportado em ZIP.
+- Eu NÃO quero tema WordPress.
+- Eu NÃO tenho acesso ao cPanel/FTP/hospedagem.
+- Eu preciso de um plugin WordPress que eu possa instalar pelo painel.
+- Depois de ativado, quero inserir o site/app em uma página do WordPress usando shortcode.
+- O resultado final precisa funcionar no front-end do WordPress o mais próximo possível do layout original.
+
+Objetivo:
+Transforme este projeto em um plugin WordPress completo, pronto para zipar e instalar no WordPress.
+
+O que você deve fazer:
+1. Identificar qual parte do projeto é o front-end principal.
+2. Gerar o build de produção do app/site.
+3. Criar um plugin WordPress com estrutura própria.
+4. Registrar e carregar corretamente CSS, JS, imagens e assets do build usando funções nativas do WordPress.
+5. Criar um shortcode, por exemplo [medicina_ocupacional_site], que renderize o app/site dentro de uma página WordPress.
+6. Garantir que os arquivos estáticos sejam carregados a partir da pasta do plugin.
+7. Se houver rotas internas no front-end, adaptar para funcionar dentro do WordPress sem quebrar a navegação.
+8. Se houver caminhos absolutos de assets, corrigir para caminhos relativos ou para URLs do plugin.
+9. Não usar CDN desnecessária se os assets já estiverem no build.
+10. Criar um ZIP final instalável no WordPress.
+
+Entregáveis obrigatórios:
+- A pasta final do plugin WordPress.
+- O arquivo principal PHP do plugin.
+- O shortcode pronto.
+- Instruções exatas de instalação pelo painel do WordPress.
+- O ZIP final do plugin.
+- Explicação objetiva de qualquer limitação restante.
+
+Requisitos técnicos:
+- Usar wp_enqueue_script e wp_enqueue_style para os assets.
+- Renderizar um container root no shortcode.
+- Carregar scripts apenas quando o shortcode estiver presente, se possível.
+- Não depender de acesso SSH, FTP ou cPanel.
+- Não depender de editar functions.php do tema.
+- Não depender de plugins extras.
+- O plugin deve ser autônomo.
+
+Estrutura esperada do plugin:
+- nome-do-plugin/
+  - nome-do-plugin.php
+  - assets/
+  - build/
+  - includes/ (se necessário)
+  - README-instalar.txt
+
+Também quero que você:
+- Detecte se esse projeto usa React, Vite, Next, TypeScript, pnpm workspace ou backend.
+- Me diga claramente se existe alguma parte backend que não poderá funcionar dentro do WordPress só com plugin.
+- Se houver backend, separe o que é front-end do que é backend e transforme pelo menos o front-end em plugin WordPress funcional.
+- Se houver formulários, preserve visual e comportamento o máximo possível.
+- Se houver chamadas de API, documente quais endpoints precisam ser recriados no WordPress ou removidos temporariamente.
+
+No final, me entregue:
+1. A estrutura completa do plugin.
+2. O conteúdo dos arquivos principais.
+3. O comando de build usado.
+4. O ZIP final pronto para instalar.
+5. O shortcode exato que vou colar na página.
+
+Importante:
+Se este projeto não puder ser convertido 100% para plugin WordPress por causa de backend/server/db, ainda assim quero a MELHOR versão possível do front-end convertida para plugin WordPress.

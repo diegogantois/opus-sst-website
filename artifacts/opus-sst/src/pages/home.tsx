@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BeamsBackground } from "@/components/BeamsBackground";
+import segurancaImg from "../assets/seguranca-trabalho.jpeg";
 
 const PulseButton = ({
   children,
@@ -328,7 +329,7 @@ const SERVICE_PILLARS: ServicePillar[] = [
   },
   {
     id: "seguranca",
-    image: "/seguranca-trabalho.jpeg",
+    image: segurancaImg,
     imagePosition: "object-center",
     iconBadge: Shield,
     badgeLabel: "Segurança do Trabalho",
