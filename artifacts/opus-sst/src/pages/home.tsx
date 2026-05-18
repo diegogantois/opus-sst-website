@@ -64,7 +64,6 @@ const NAV_ITEMS = [
   { label: "Medicina Ocupacional", href: "#medicina" },
   { label: "Segurança do Trabalho", href: "#seguranca" },
   { label: "A Opus", href: "#sobre" },
-  { label: "Nosso Espaço", href: "#galeria" },
   { label: "Diferencial", href: "#diferencial" },
   { label: "Contato", href: "#contato" },
 ];
@@ -708,63 +707,6 @@ const Diferencial = () => (
   </section>
 );
 
-const CLINIC_PHOTOS = [
-  "https://opussst.com/wp-content/uploads/2025/02/8.png",
-  "https://opussst.com/wp-content/uploads/2025/02/9.png",
-  "https://opussst.com/wp-content/uploads/2025/02/10.png",
-  "https://opussst.com/wp-content/uploads/2025/02/11.png",
-];
-
-const Galeria = () => (
-  <section id="galeria" className="py-20 bg-white">
-    <div className="container mx-auto px-4">
-
-      {/* Header */}
-      <motion.div
-        initial={{ opacity: 0, y: 18 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
-        className="text-center mb-12"
-      >
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold tracking-widest uppercase mb-4">
-          <Building className="h-3.5 w-3.5" />
-          Nosso Espaço
-        </div>
-        <h2 className="text-4xl md:text-5xl font-bold text-slate-800 mb-3 leading-tight">
-          Conheça a nossa <span className="text-primary">clínica</span>
-        </h2>
-        <p className="text-slate-400 text-base max-w-sm mx-auto">
-          Estrutura moderna e acolhedora para o atendimento dos seus colaboradores.
-        </p>
-      </motion.div>
-
-      {/* 4-column uniform photo strip */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        {CLINIC_PHOTOS.map((src, i) => (
-          <motion.div
-            key={i}
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.45, delay: i * 0.08 }}
-            className="group relative overflow-hidden rounded-xl shadow-sm hover:shadow-lg transition-shadow duration-300 bg-slate-100"
-            style={{ aspectRatio: "4/5" }}
-          >
-            <img
-              src={src}
-              alt={`Clínica Opus SST — foto ${i + 1}`}
-              className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.04]"
-            />
-            {/* Subtle overlay on hover */}
-            <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/10 transition-colors duration-300" />
-          </motion.div>
-        ))}
-      </div>
-
-    </div>
-  </section>
-);
 
 const MAPS_DIRECTIONS = "https://www.google.com/maps/dir/?api=1&destination=Rodovia+José+Carlos+Daux,+5025,+Saco+Grande,+Florianópolis,+SC,+Brasil";
 const MAPS_EMBED = "https://maps.google.com/maps?q=Rodovia+Jos%C3%A9+Carlos+Daux,+5025,+Saco+Grande,+Florian%C3%B3polis,+SC,+Brasil&output=embed&hl=pt-BR&z=15";
@@ -1054,7 +996,6 @@ export default function Home() {
         <Diferencial />
         <Services />
         <Credenciamento />
-        <Galeria />
         <Contact />
       </main>
       <Footer />
