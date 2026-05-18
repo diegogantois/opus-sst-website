@@ -6,3 +6,9 @@ id = "SpggTVpOw41LgWwvIivEb"
 uri = "file://opus-sst.zip"
 type = "unspecified"
 title = "opus-sst.zip — Plugin WordPress v2.0 (ZIP limpo, 224KB)"
+
+[[outputs]]
+id = "BzDySnJXMUUjFoaUfFD1K"
+uri = "file://opus-sst-theme.zip"
+type = "unspecified"
+title = "opus-sst-theme.zip — Tema WordPress (227KB)"
